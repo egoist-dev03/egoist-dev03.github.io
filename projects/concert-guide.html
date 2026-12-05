@@ -125,6 +125,23 @@
 </section>
 
 <section>
+  <h2>핵심 코드</h2>
+  <p class="note">설명한 내용이 실제 코드의 어디에 있는지 바로 볼 수 있게 줄 단위로 연결했습니다 (커밋 고정 링크).</p>
+  <table>
+    <thead><tr><th>무엇</th><th>코드</th></tr></thead>
+    <tbody>
+<tr><td>배포 단계에서 마이그레이션·데이터 넣기 (콜드 스타트 21초 → 4초)</td><td><a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/scripts/vercel-build.js"><code>scripts/vercel-build.js</code> ↗</a></td></tr>
+<tr><td>CDN 캐시 시간과 stale-if-error</td><td><a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/src/bootstrap.ts#L21-L22"><code>src/bootstrap.ts#L21-L22</code> ↗</a></td></tr>
+<tr><td>메모리 스냅샷 60초, 옛 답 먼저 주기</td><td><a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/src/web/concerts.service.ts#L39-L47"><code>concerts.service.ts#L39-L47</code> ↗</a></td></tr>
+<tr><td>통계 쿼리 6개 동시 실행</td><td><a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/src/web/web-stats.service.ts#L62"><code>web-stats.service.ts#L62</code> ↗</a></td></tr>
+<tr><td>근거 기반 물어보기</td><td><a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/src/web/web-ask.service.ts#L42"><code>web-ask.service.ts#L42</code> ↗</a></td></tr>
+<tr><td>관리자 토큰 timingSafeEqual + IP당 1분 120번</td><td><a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/src/admin.guard.ts#L8-L35"><code>admin.guard.ts#L8-L35</code> ↗</a></td></tr>
+<tr><td>cron 비밀값 확인, 50초 제한 수집</td><td><a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/src/web/web.controller.ts#L123-L127"><code>web.controller.ts#L123-L127</code> ↗</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
   <h2>Troubleshooting</h2>
 
   <div class="ts"><h3>첫 응답이 21초 걸림</h3><dl>

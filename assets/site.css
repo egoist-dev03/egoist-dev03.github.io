@@ -86,3 +86,13 @@ code{font-size:.9em;background:var(--card);border:1px solid var(--line);border-r
 .pn{display:flex;justify-content:space-between;gap:12px;padding:24px 0;border-top:1px solid var(--line);font-size:15px}
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.meta{grid-template-columns:1fr}.meta dt{padding-top:6px}.ph h1{font-size:28px}}
 @media print{nav,#theme,.pn{display:none}}
+/* 글 */
+.post{max-width:760px}
+.post h2{font-size:21px;margin:34px 0 10px}
+.post p,.post li{font-size:16px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+pre code{background:none;border:0;padding:0}
+.posts{list-style:none;padding:0;margin:0}
+.posts li{padding:12px 0;border-bottom:1px solid var(--line)}
+.posts .t{font-weight:600;font-size:17px}
+.posts .m{display:block;color:var(--muted);font-size:14px}

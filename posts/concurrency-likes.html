@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>좋아요 600번이 동시에 와도 정확히 +40이 되게 한 방법 | 김도현</title>
+<meta name="description" content="ON CONFLICT, SKIP LOCKED, Idempotency-Key, version으로 동시 요청을 맞게 처리한 방법과 시험">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="../">김도현</a>
+  <a class="l" href="../#projects">Projects</a>
+  <a class="l" href="../#writing">Writing</a>
+  <a class="l" href="../resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+<main id="main" class="d post">
+<div class="crumb"><a href="../#writing">Writing</a> / 2026.11</div>
+<header class="ph"><h1>좋아요 600번이 동시에 와도 정확히 +40이 되게 한 방법</h1>
+<p class="sub">MOVIA · NestJS · Prisma · PostgreSQL</p></header>
+
+<h2>왜 신경 썼나</h2>
+<p>실제 앱에서는 같은 요청이 동시에 옵니다. 사용자가 좋아요를 연타하고, 휴대폰은 네트워크가 끊기면 같은 요청을 다시 보내고, 영상 처리 워커는 여러 대가 동시에 일을 가져갑니다. 숫자가 한 번 틀어지면 어디서 틀어졌는지 찾기 어렵기 때문에, 처음부터 <b>상황마다 막는 방법을 정하고 동시 요청 시험을 붙였습니다.</b></p>
+
+<h2>1. 좋아요: 행은 한 번만, 숫자는 실제로 넣었을 때만</h2>
+<p>흔한 실수는 "좋아요 행이 있는지 확인 → 없으면 넣고 +1"입니다. 두 요청이 동시에 확인하면 둘 다 "없음"을 보고 둘 다 +1을 합니다.</p>
+<pre><code>// 같은 사람이 동시에 50번 눌러도: 행은 ON CONFLICT DO NOTHING으로 하나,
+// 숫자는 실제로 넣은 경우만 같은 트랜잭션에서 +1
+const added = await this.prisma.$transaction(async (tx) =&gt; {
+  const r = await tx.like.createMany({ data: [{ userId, postId: id }], skipDuplicates: true });
+  if (r.count) await tx.post.update({ where: { id }, data: { likeCount: { increment: r.count } } });
+  return r.count;
+});</code></pre>
+<ul>
+<li><code>(userId, postId)</code> 유일 제약 + <code>skipDuplicates</code>(= <code>ON CONFLICT DO NOTHING</code>): 두 번째 요청은 에러 없이 0건이 됩니다. 그래서 409 없이 항상 200을 돌려줍니다.</li>
+<li><code>increment</code>는 SQL 안에서 <code>likeCount = likeCount + 1</code>로 실행됩니다. 앱이 숫자를 읽고 더해서 다시 쓰지 않으므로 중간에 끼어들 틈이 없습니다.</li>
+<li>DB에 <code>CHECK (likeCount &gt;= 0)</code> 제약을 걸어, 혹시 코드가 틀려도 숫자가 음수가 되지 않게 했습니다(<a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/prisma/migrations/20261120003206_concurrency_idempotency/migration.sql#L36-L38">마이그레이션</a>).</li>
+</ul>
+<p><b>시험</b>: 같은 사람이 50번 동시에 → 1. 20명이 동시에 → 20. 좋아요와 취소를 80번 섞어 보내도 숫자 = 실제 행 수.</p>
+
+<h2>2. 작업 대기열: 워커 여러 대가 같은 일을 가져가지 않게</h2>
+<pre><code>-- QUEUED 또는 임대가 끝난 RUNNING 하나를 잠그고 가져감 (jobs.module.ts, 줄여서 옮김)
+UPDATE "ProcessingJob" SET status = 'RUNNING', attempts = attempts + 1,
+       "leaseUntil" = now() + make_interval(secs =&gt; ${lease})
+WHERE id = (
+  SELECT id FROM "ProcessingJob"
+  WHERE status = 'QUEUED'
+     OR (status = 'RUNNING' AND "leaseUntil" &lt; now() AND attempts &lt; ${MAX_ATTEMPTS})
+  ORDER BY "createdAt" LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, "frameId"</code></pre>
+<ul>
+<li><code>FOR UPDATE SKIP LOCKED</code>: 다른 워커가 잠근 행은 기다리지 않고 건너뜁니다. 그래서 워커들이 서로 다른 작업을 가져갑니다.</li>
+<li><b>임대(15분)</b>: 워커가 죽으면 임대가 끝난 뒤 다른 워커가 다시 가져갑니다. 3번 실패하면 FAILED로 둡니다.</li>
+<li>완료 보고가 두 번 와도 <code>RUNNING → DONE</code>으로 바꾸는 데 성공한 요청만 알림을 보냅니다.</li>
+</ul>
+<p><b>시험</b>: 작업 5개에 워커 12대 → 서로 다른 5개를 가져감. 임대 만료 → 재시도 → FAILED. 완료 보고 동시 2번 → 알림 1개. (<a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/src/jobs/jobs.module.ts#L66-L80">코드</a>)</p>
+
+<h2>3. 재시도된 POST: Idempotency-Key</h2>
+<p>휴대폰은 응답을 못 받으면 같은 게시 요청을 다시 보냅니다. 서버는 이미 글을 만들었을 수도 있습니다.</p>
+<ul>
+<li>화면이 요청마다 <code>Idempotency-Key</code>를 붙입니다. 같은 키·같은 내용이면 처음 응답을 그대로 돌려줍니다(<code>Idempotent-Replayed: true</code>).</li>
+<li>같은 키인데 내용이 다르면 422, 아직 처리 중이면 409. 실패한 요청의 키는 다시 쓸 수 있고, 24시간 보관합니다.</li>
+</ul>
+<p><b>시험</b>: 같은 키로 5번 동시에 → 게시물 1개.</p>
+
+<h2>4. 두 기기에서 같은 글 수정: version</h2>
+<p>응답에 <code>version</code>을 주고, 수정할 때 그 값을 같이 보내게 했습니다. <code>UPDATE … WHERE id = ? AND version = ?</code>가 0건이면 그 사이 누가 고친 것이므로 409 <code>VERSION_CONFLICT</code>를 돌려줍니다. <b>시험</b>: 같은 version으로 10번 동시에 → 1번만 성공.</p>
+
+<h2>부하 시험 (k6)</h2>
+<table>
+<thead><tr><th>시나리오</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>40명이 같은 영상에 15번씩 동시에 좋아요 (600요청)</td><td>likeCount <b>정확히 +40</b>, 오류 0%, p95 321ms (로컬 4코어)</td></tr>
+<tr><td>50명 피드 보기 + 30명 합성 진행률 확인</td><td>4,190요청, 오류 0, p95 57.5ms (2 vCPU)</td></tr>
+</tbody>
+</table>
+
+<h2>배운 것</h2>
+<ul>
+<li>"확인하고 쓰기"는 동시 요청에서 깨집니다. <b>DB 제약과 SQL 한 문장</b>으로 끝내는 쪽이 안전합니다.</li>
+<li>막는 방법을 정하는 것만큼 <b>동시에 보내 보는 시험</b>이 중요했습니다. 시험이 있어야 나중에 코드를 고쳐도 숫자가 맞는지 바로 압니다.</li>
+<li>금융 시스템의 주문·체결도 같은 문제(중복 요청, 동시 처리, 재시도)를 더 엄격하게 다룹니다. 지금 만드는 주문·체결 백엔드에서 이 방법들을 Java·Spring으로 다시 해 보고 있습니다.</li>
+</ul>
+<div class="pn"><a href="serverless-sse.html">← 이전 글</a><a href="../#writing">글 목록 →</a></div>
+
+</main>
+<footer>김도현 · <a href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a> · <a href="https://github.com/egoist-dev03">GitHub</a></footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

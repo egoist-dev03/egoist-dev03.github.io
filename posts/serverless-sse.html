@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서버리스에서 공지 알림(SSE)이 일부 사람에게만 간 이유 | 김도현</title>
+<meta name="description" content="Vercel 서버리스에서 SSE가 인스턴스마다 따로 놀던 문제와 20초 확인 + CDN으로 바꾼 과정">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="../">김도현</a>
+  <a class="l" href="../#projects">Projects</a>
+  <a class="l" href="../#writing">Writing</a>
+  <a class="l" href="../resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+<main id="main" class="d post">
+<div class="crumb"><a href="../#writing">Writing</a> / 2026.11</div>
+<header class="ph"><h1>서버리스에서 공지 알림(SSE)이 일부 사람에게만 간 이유</h1>
+<p class="sub">공연 날 안내서 AI · Vercel 서버리스 · NestJS</p></header>
+
+<h2>상황</h2>
+<p>공연 날 안내서는 공연장 앞의 팬이 링크 하나로 공지를 보는 웹입니다. 공연 직전에는 티켓 수령 장소나 입장 시간이 바뀌기도 해서, 운영자가 공지를 올리면 이미 화면을 열어 둔 팬에게도 바로 보여야 했습니다.</p>
+<p>처음에는 SSE(Server-Sent Events)를 썼습니다. 화면이 서버에 연결을 열어 두고, 운영자가 공지를 올리면 서버가 그 연결로 밀어 주는 방식입니다. 로컬에서는 잘 됐습니다.</p>
+
+<h2>문제</h2>
+<p>Vercel에 배포한 뒤 시험해 보니, 운영자가 공지를 올려도 <b>어떤 화면에는 오고 어떤 화면에는 오지 않았습니다.</b> 같은 공연 화면을 여러 개 열어 두면 일부만 바뀌었습니다.</p>
+
+<h2>원인</h2>
+<p>서버리스는 서버 한 대가 계속 떠 있는 게 아닙니다. 요청이 오면 함수 인스턴스가 필요한 만큼 따로 뜨고, <b>인스턴스끼리 메모리를 나눠 쓰지 않습니다.</b></p>
+<pre><code>팬 A 화면 ──SSE── 인스턴스 1   ← 운영자의 "공지 올리기" 요청이 여기로 감 → A에게만 보냄
+팬 B 화면 ──SSE── 인스턴스 2   ← 인스턴스 2는 새 공지가 생긴 걸 모름</code></pre>
+<p>SSE 서버는 보통 "지금 연결된 사람 목록"을 메모리에 들고 있다가 그 사람들에게 보냅니다. 공지 올리기 요청을 받은 인스턴스는 자기에게 연결된 사람에게만 보낼 수 있었습니다. 로컬에서는 서버가 하나라 이 문제가 보이지 않았습니다.</p>
+
+<h2>고를 수 있던 방법</h2>
+<table>
+<thead><tr><th>방법</th><th>판단</th></tr></thead>
+<tbody>
+<tr><td>인스턴스 사이에 메시지 브로커(Redis Pub/Sub 등)를 둔다</td><td>해커톤 기간과 무료 요금제 안에서 서비스를 하나 더 운영해야 함. 서버리스 함수가 연결을 오래 붙잡는 것도 실행 시간 제한에 걸림</td></tr>
+<tr><td>웹소켓 전용 서비스를 쓴다</td><td>같은 이유로 과함</td></tr>
+<tr><td><b>화면이 주기적으로 확인한다</b></td><td>공지는 몇 초 늦어도 괜찮음. 이미 공지 API 앞에 CDN 캐시(5초)가 있어서, 확인 요청이 늘어도 서버까지 가는 요청은 거의 늘지 않음</td></tr>
+</tbody>
+</table>
+
+<h2>해결</h2>
+<p>SSE를 빼고, 화면이 <b>20초(±5초)</b>마다 공지를 가볍게 확인해서 바뀐 것만 다시 그리게 했습니다.</p>
+<pre><code>// SSE 대신 20초(±5초)마다 확인. 화면이 꺼져 있으면 안 함
+const tick = () =&gt; {
+  if (document.visibilityState !== 'hidden' &amp;&amp; navigator.onLine !== false) syncFromServer(S.showId);
+  setTimeout(tick, 15000 + Math.random() * 10000);
+};
+// 화면을 다시 켜거나 인터넷이 돌아오면 바로 확인
+document.addEventListener('visibilitychange', () =&gt; { if (document.visibilityState === 'visible') syncFromServer(S.showId); });
+window.addEventListener('online', () =&gt; syncFromServer(S.showId));</code></pre>
+<ul>
+<li><b>±5초 흔들기</b>: 공연장 앞의 모든 화면이 같은 순간에 요청하면 순간적으로 요청이 몰립니다. 간격을 15~25초 사이로 흩었습니다.</li>
+<li><b>CDN이 받음</b>: 공지 API는 CDN이 5초 동안 같은 답을 나눠 줍니다(<a href="https://github.com/egoist-dev03/concert-guide-ai/blob/0115cd1b07aace549af69685601fccf0c440e988/server/src/bootstrap.ts#L21-L22">코드</a>). 관객이 1명이든 몇만 명이든 서버에는 5초에 한 번 정도만 요청이 갑니다.</li>
+<li><b>화면이 꺼져 있으면 쉼</b>: 휴대폰 배터리와 데이터를 아낍니다.</li>
+</ul>
+
+<h2>결과</h2>
+<ul>
+<li>운영자가 올린 공지가 공연 날 화면에 <b>30초 안에</b> 도착하는 것을 시험으로 확인했습니다.</li>
+<li>어느 인스턴스가 받든 모두 같은 DB를 읽으므로 "일부만 받는" 문제가 없어졌습니다.</li>
+</ul>
+
+<h2>남은 한계와 배운 것</h2>
+<ul>
+<li>화면이 꺼진 사람에게는 알릴 수 없습니다. 꺼진 화면에도 알리려면 웹 푸시(동의한 사람만)가 다음 단계입니다.</li>
+<li>"실시간"이 꼭 필요한지부터 따져야 했습니다. 공지는 20초 늦어도 문제가 없었고, 그 대신 몰려도 버티는 쪽이 더 중요했습니다.</li>
+<li>서버리스에서는 <b>메모리에 상태를 두는 코드</b>(연결 목록, 카운터, 캐시)가 인스턴스마다 따로 논다는 걸 먼저 의심해야 합니다. 같은 이유로 서버 메모리 캐시(60초)는 "인스턴스마다 조금 달라도 되는 공연 목록"에만 썼습니다.</li>
+</ul>
+<div class="pn"><a href="../#writing">← 글 목록</a><a href="concurrency-likes.html">다음 글 →</a></div>
+
+</main>
+<footer>김도현 · <a href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a> · <a href="https://github.com/egoist-dev03">GitHub</a></footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

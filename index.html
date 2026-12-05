@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김도현 | Backend Portfolio</title>
-<meta name="description" content="김도현(Dohyun Kim) 백엔드 포트폴리오. Java·Spring, NestJS, 클라우드 운영.">
+<meta name="description" content="김도현(Dohyun Kim) 백엔드 포트폴리오. NestJS·PostgreSQL 백엔드, 배포·운영, 동시성 시험, 프로젝트 상세와 기술 글.">
 <link rel="canonical" href="https://egoist-dev03.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
@@ -16,6 +16,7 @@
   <a class="brand" href="#">김도현</a>
   <a class="l" href="#about">About</a>
   <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#writing">Writing</a>
   <a class="l" href="#awards">Awards</a>
   <a class="l" href="resume.html">Resume</a>
   <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
@@ -24,7 +25,7 @@
 <main id="main">
 <header class="hero"><img class="photo" src="assets/photo.jpg" alt="김도현 사진" width="120" height="154">
   <h1>김도현 <span style="font-weight:400;color:var(--muted);font-size:.6em">Dohyun Kim</span></h1>
-  <p class="role">Backend Engineer &nbsp;|&nbsp; Java·Spring, NestJS, 클라우드 운영</p>
+  <p class="role">Backend Engineer &nbsp;|&nbsp; NestJS·PostgreSQL 백엔드, 배포·운영 &nbsp;·&nbsp; Java·Spring 진행 중</p>
   <div class="links">
     <a class="btn primary" href="resume.html">RESUME</a>
     <a class="btn" href="https://github.com/egoist-dev03">GitHub</a>
@@ -51,7 +52,7 @@
   <h2>Skills</h2>
   <dl class="grid2">
     <dt>Languages</dt><dd>Java · TypeScript · JavaScript · Python · C</dd>
-    <dt>Backend</dt><dd>Spring Boot · NestJS · Node.js · Prisma · PostgreSQL</dd>
+    <dt>Backend</dt><dd>NestJS · Node.js · Prisma · PostgreSQL · Spring Boot (진행 중)</dd>
     <dt>Infra &amp; Ops</dt><dd>Linux · Docker · GitHub Actions · Vercel · Render · Apache CloudStack · restic</dd>
     <dt>Vision</dt><dd>OpenCV (영상 합성 워커, 학부연구생)</dd>
   </dl>
@@ -176,6 +177,13 @@
     </article>
 
   </div>
+</section>
+<section id="writing">
+  <h2>Writing</h2>
+  <ul class="posts">
+    <li><a class="t" href="posts/serverless-sse.html">서버리스에서 공지 알림(SSE)이 일부 사람에게만 간 이유</a><span class="m">2026.11 · 공연 날 안내서 AI · 인스턴스끼리 메모리를 나눠 쓰지 않는 문제와 20초 확인 + CDN으로 바꾼 과정</span></li>
+    <li><a class="t" href="posts/concurrency-likes.html">좋아요 600번이 동시에 와도 정확히 +40이 되게 한 방법</a><span class="m">2026.11 · MOVIA · ON CONFLICT, SKIP LOCKED, Idempotency-Key, version과 동시 요청 시험</span></li>
+  </ul>
 </section>
 </main>
 

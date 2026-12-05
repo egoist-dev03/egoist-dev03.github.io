@@ -27,7 +27,7 @@
     <dt>기간</dt><dd>2026.10 · SNU x Croche AI 앱 해커톤</dd>
     <dt>팀 · 역할</dt><dd><b>1인</b> (기획, 서버, 화면, 발표)</dd>
     <dt>결과</dt><dd>본선 진출 (예선 240팀 중 20팀) · K-AWARDS 2026 AI 서비스 혁신 장려상 수상후보</dd>
-    <dt>링크</dt><dd><a href="https://github.com/egoist-dev03/rehearsal">GitHub ↗</a></dd>
+    <dt>링크</dt><dd><a href="https://github.com/egoist-dev03/rehearsal">GitHub ↗</a> · <a href="https://github.com/egoist-dev03/rehearsal/blob/bd813c401b06b9652516acef95dcec1891875d1d/docs/시연영상.mp4">시연 영상 ↗</a> · <a href="https://github.com/egoist-dev03/rehearsal/blob/bd813c401b06b9652516acef95dcec1891875d1d/docs/발표.pdf">발표 자료 ↗</a></dd>
     <dt>Stack</dt><dd><span class="tag">Node.js 22</span><span class="tag">node:http</span><span class="tag">SSE</span><span class="tag">Croche Agent SDK</span><span class="tag">빌드 없는 HTML·JS</span></dd>
   </dl>
 </header>
@@ -80,6 +80,20 @@
 
   <h3>3. 면접관 2종과 회사 조사</h3>
   <p>실무진형과 압박형 면접관을 두고, 지원 공고 문장을 넣으면 공고를 근거로 묻습니다. 회사 조사 에이전트는 웹에서 인재상과 면접 방식을 찾아 첫 질문에 반영하고 출처 링크를 보여 줍니다. 회차마다 AI 호출 수와 비용(원)도 보여 줍니다.</p>
+</section>
+
+<section>
+  <h2>핵심 코드</h2>
+  <p class="note">설명한 내용이 실제 코드의 어디에 있는지 바로 볼 수 있게 줄 단위로 연결했습니다 (커밋 고정 링크).</p>
+  <table>
+    <thead><tr><th>무엇</th><th>코드</th></tr></thead>
+    <tbody>
+<tr><td>숫자 비교는 앱이 ("4명"과 "넷")</td><td><a href="https://github.com/egoist-dev03/rehearsal/blob/bd813c401b06b9652516acef95dcec1891875d1d/server.mjs#L32"><code>server.mjs#L32</code> ↗</a></td></tr>
+<tr><td>회차가 다르고 숫자가 다르면 말 바꿈 후보</td><td><a href="https://github.com/egoist-dev03/rehearsal/blob/bd813c401b06b9652516acef95dcec1891875d1d/server.mjs#L88"><code>server.mjs#L88</code> ↗</a></td></tr>
+<tr><td>장부 도구: 기록·표시만, 지우기 없음</td><td><a href="https://github.com/egoist-dev03/rehearsal/blob/bd813c401b06b9652516acef95dcec1891875d1d/config.mjs#L45-L90"><code>config.mjs#L45-L90</code> ↗</a></td></tr>
+<tr><td>경험 장부 읽기·쓰기</td><td><a href="https://github.com/egoist-dev03/rehearsal/blob/bd813c401b06b9652516acef95dcec1891875d1d/ledger.mjs"><code>ledger.mjs</code> ↗</a></td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section>

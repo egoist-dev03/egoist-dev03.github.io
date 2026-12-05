@@ -118,6 +118,26 @@
 </section>
 
 <section>
+  <h2>핵심 코드</h2>
+  <p class="note">설명한 내용이 실제 코드의 어디에 있는지 바로 볼 수 있게 줄 단위로 연결했습니다 (커밋 고정 링크).</p>
+  <table>
+    <thead><tr><th>무엇</th><th>코드</th></tr></thead>
+    <tbody>
+<tr><td>좋아요: ON CONFLICT + 같은 트랜잭션에서 +1</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/src/posts/posts.module.ts#L112-L121"><code>posts.module.ts#L112-L121</code> ↗</a></td></tr>
+<tr><td>작업 대기열: FOR UPDATE SKIP LOCKED + 임대</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/src/jobs/jobs.module.ts#L66-L80"><code>jobs.module.ts#L66-L80</code> ↗</a></td></tr>
+<tr><td>Idempotency-Key 처리</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/src/common/idempotency.ts"><code>common/idempotency.ts</code> ↗</a></td></tr>
+<tr><td>동시 수정 409 VERSION_CONFLICT</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/src/posts/posts.module.ts#L94"><code>posts.module.ts#L94</code> ↗</a></td></tr>
+<tr><td>숫자 음수 금지 CHECK 제약</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/prisma/migrations/20261120003206_concurrency_idempotency/migration.sql#L36-L38"><code>migration.sql#L36-L38</code> ↗</a></td></tr>
+<tr><td>종료 신호 때 헬스체크 503</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/api/src/common/prisma.service.ts#L34"><code>prisma.service.ts#L34</code> ↗</a></td></tr>
+<tr><td>카메라 추적: 기준 프레임과 직접 비교</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/worker/movia_worker/scene.py#L99-L133"><code>scene.py#L99-L133</code> ↗</a></td></tr>
+<tr><td>빛 색: 가장 무채색인 화소 1/4</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/apps/worker/movia_worker/harmonize.py#L77-L80"><code>harmonize.py#L77-L80</code> ↗</a></td></tr>
+<tr><td>15분 운영 점검</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/.github/workflows/uptime.yml"><code>.github/workflows/uptime.yml</code> ↗</a></td></tr>
+<tr><td>CI (시험·커버리지 기준)</td><td><a href="https://github.com/OutSpire-DEV/movia-server/blob/3f2b8f5b26956db8a98819593b3e202fb21e98ba/.github/workflows/ci.yml"><code>.github/workflows/ci.yml</code> ↗</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
   <h2>Troubleshooting</h2>
 
   <div class="ts"><h3>고정 카메라인데 크리에이터가 점점 위로 끌려감</h3><dl>
