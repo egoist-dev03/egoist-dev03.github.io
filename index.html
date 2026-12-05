@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김도현 | Backend Portfolio</title>
+<meta name="description" content="김도현(Dohyun Kim) 백엔드 포트폴리오. Java·Spring, NestJS, 클라우드 운영.">
+<link rel="canonical" href="https://egoist-dev03.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="#">김도현</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#awards">Awards</a>
+  <a class="l" href="resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+
+<main id="main">
+<header class="hero">
+  <h1>김도현 <span style="font-weight:400;color:var(--muted);font-size:.6em">Dohyun Kim</span></h1>
+  <p class="role">Backend Engineer &nbsp;|&nbsp; Java·Spring, NestJS, 클라우드 운영</p>
+  <div class="links">
+    <a class="btn primary" href="resume.html">RESUME</a>
+    <a class="btn" href="https://github.com/egoist-dev03">GitHub</a>
+    <!-- EMAIL: 사용자가 정하면 넣는다 -->
+  </div>
+</header>
+
+<section id="about" class="about">
+  <h2>About</h2>
+  <p><b>만든 것을 실제 주소에 올리고, 숫자로 확인합니다.</b></p>
+  <p>해커톤에서 백엔드와 배포를 맡아 실제 주소로 운영했습니다. 공연 안내 서비스는 첫 응답을 21초에서 약 4초로 줄였고, 영상 합성 서비스는 운영 서버를 15분마다 자동 점검하게 했습니다.</p>
+  <p>학교 DKU expert 과정에서 서버 8대에 사설 클라우드(Apache CloudStack)를 설치했습니다. 지금은 Java·Spring으로 주문·체결 백엔드와 개인 클라우드 드라이브를 만들고, 내 서버에서 운영과 백업까지 직접 해 보고 있습니다.</p>
+  <p>목표는 금융 IT(증권·은행)의 백엔드와 운영입니다.</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="grid2">
+    <dt>Languages</dt><dd>Java · TypeScript · JavaScript · Python · C</dd>
+    <dt>Backend</dt><dd>Spring Boot · NestJS · Node.js · Prisma · PostgreSQL</dd>
+    <dt>Infra &amp; Ops</dt><dd>Linux · Docker · GitHub Actions · Vercel · Render · Apache CloudStack · restic</dd>
+    <dt>Vision</dt><dd>OpenCV (영상 합성 워커, 학부연구생)</dd>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <dl class="grid2">
+    <dt>2022.03 ~ 2028.02<br>(졸업예정)</dt>
+    <dd><b>단국대학교 컴퓨터공학과</b><br>학점 4.1 / 4.5 (전공 4.1)<br><span style="color:var(--muted);font-size:14px">2025.09 ~ 2027.05 공군 복무로 휴학</span></dd>
+  </dl>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <table>
+    <thead><tr><th>기간</th><th>소속 · 역할</th><th>한 일</th></tr></thead>
+    <tbody>
+      <tr><td class="d">2025 여름 (2개월)</td><td>단국대 DKU expert</td><td>서버 8대에 사설 클라우드 구축. Ubuntu 24.04에 CloudStack Management Server, NFS 저장소, 네트워크 브리지 설정. VM 생성과 대시보드까지 동작</td></tr>
+      <tr><td class="d">2023.09 ~ 2024.12</td><td>컴퓨터 비전 연구실 (김대원 교수) · 학부연구생</td><td>컴퓨터 비전 공부, C 언어</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="awards">
+  <h2>Awards</h2>
+  <table>
+    <thead><tr><th>날짜</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="d">2026.11</td><td>K-AWARDS 2026 학생부 대학부 AI 서비스 혁신 장려상 수상후보 (리허설, 1인)</td></tr>
+      <tr><td class="d">2026.10</td><td>SNU x Croche AI 앱 해커톤 본선 진출, 240팀 중 20팀 (리허설, 1인)</td></tr>
+      <tr><td class="d">—</td><td>공군 제8회 해커톤 장려상 (4인, 머신러닝 담당)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="certs">
+  <h2>Certifications</h2>
+  <p style="margin:0">정보처리기사 · 네트워크관리사 2급 · SQLD · ADsP</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="tabs" role="group" aria-label="프로젝트 분류">
+    <button type="button" data-f="all" aria-pressed="true">전체</button>
+    <button type="button" data-f="backend" aria-pressed="false">Backend</button>
+    <button type="button" data-f="infra" aria-pressed="false">Infra &amp; Ops</button>
+    <button type="button" data-f="ai" aria-pressed="false">AI</button>
+  </div>
+  <div class="cards">
+
+    <article class="card" data-c="backend infra">
+      <div class="when">2026.11 · 2인 팀 · 백엔드·배포</div>
+      <h3>공연 날 안내서 AI</h3>
+      <p class="sub">원정 K-pop 팬을 위한 공연 날 안내 웹 (KU 캠퍼스타운 AI 글로벌 해커톤)</p>
+      <ul>
+        <li><b>콜드 스타트</b>: 21초 → 약 4초. 서버가 켜질 때 하던 데이터 넣기를 배포 단계로 옮김</li>
+        <li><b>공연 목록 API</b>: 2~3초 → 0.3~0.55초. 메모리 스냅샷 60초 + CDN 캐시</li>
+        <li><b>통계 API</b>: 시간 초과 → 정상. 공연마다 돌던 쿼리를 묶은 쿼리 6개로</li>
+        <li><b>지어내지 않는 답</b>: 공식 공지에 근거가 없으면 「확인된 정보 없음」</li>
+        <li>KOPIS API로 공연 1,243개 매일 수집, 서버 시험 86개 (Jest e2e, GitHub Actions)</li>
+      </ul>
+      <div class="foot"><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Vercel</span><a class="go" href="https://github.com/egoist-dev03/concert-guide-ai">GitHub ↗</a></div>
+    </article>
+
+    <article class="card" data-c="backend infra ai">
+      <div class="when">2026.11 ~ 12 · 2인 팀 · 백엔드·워커·기획</div>
+      <h3>MOVIA</h3>
+      <p class="sub">크리에이터의 춤 영상을 팬의 방에 합성해 주는 앱 (Hack the Audience 2026)</p>
+      <ul>
+        <li><b>장면 빛 맞추기</b>: 팬 영상의 조명색·밝기·채도에 맞춰 크리에이터를 합성</li>
+        <li><b>카메라 추적 수정</b>: 고정 카메라에서 크리에이터가 점점 위로 끌려가던 문제를 기준 프레임과 직접 비교해 고침</li>
+        <li><b>운영</b>: 운영 서버 15분 자동 점검(GitHub Actions), Dependabot, 편집 렌더를 Render Workflows 작업으로</li>
+      </ul>
+      <div class="foot"><span class="tag">NestJS</span><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Render</span><a class="go" href="https://github.com/OutSpire-DEV/movia-server">GitHub ↗</a></div>
+    </article>
+
+    <article class="card" data-c="ai backend">
+      <div class="when">2026.10 · 1인</div>
+      <h3>리허설</h3>
+      <p class="sub">지난 연습을 기억하는 AI 면접 코치 (SNU x Croche AI 앱 해커톤 본선)</p>
+      <ul>
+        <li><b>경험 장부</b>: 회차가 바뀌어도 내가 말한 경험과 숫자를 남기고, 다음 회차에 근거로 질문</li>
+        <li><b>말 바꿈 확인</b>: 같은 경험의 숫자가 다르면 나란히 보여 줌. 시험 대화 12개에서 6건 중 5건 감지, 잘못 짚은 경우 0건</li>
+        <li><b>AI에게는 판단만</b>: 숫자 비교·저장은 앱이, 지우기 도구는 주지 않음</li>
+        <li>비용: 연습 한 회차 1~4원</li>
+      </ul>
+      <div class="foot"><span class="tag">Node.js</span><span class="tag">SSE</span><span class="tag">Agent SDK</span><a class="go" href="https://github.com/egoist-dev03/rehearsal">GitHub ↗</a></div>
+    </article>
+
+    <article class="card" data-c="infra">
+      <div class="when">2025 여름 · 2개월 · DKU expert</div>
+      <h3>사설 클라우드 구축</h3>
+      <p class="sub">학교 서버실에서 Apache CloudStack으로 사설 클라우드 설치</p>
+      <ul>
+        <li>서버 8대, Ubuntu 24.04에 CloudStack Management Server와 NFS 저장소</li>
+        <li>네트워크 브리지 2개(관리망·바깥망) 설정</li>
+        <li><b>막힌 것</b>: 브리지가 연동되지 않아 VM이 뜨지 않음, 구성 요소 하나의 버전이 맞지 않음 → 고쳐서 VM 생성과 대시보드까지 동작</li>
+      </ul>
+      <div class="foot"><span class="tag">Linux</span><span class="tag">CloudStack</span><span class="tag">NFS</span></div>
+    </article>
+
+    <article class="card wip" data-c="backend">
+      <div class="when">2026.12 ~ <span class="badge">진행 중</span></div>
+      <h3>TradingView Lite</h3>
+      <p class="sub">Java·Spring으로 만드는 주문·체결 백엔드</p>
+      <ul><li>단계별로 처음부터 다시 만드는 중. 끝나면 동시 주문·체결 시험 결과를 여기에 적습니다</li></ul>
+      <div class="foot"><span class="tag">Java</span><span class="tag">Spring Boot</span></div>
+    </article>
+
+    <article class="card wip" data-c="backend infra">
+      <div class="when">2027.01 ~ <span class="badge">예정</span></div>
+      <h3>CFS · 개인 클라우드 드라이브</h3>
+      <p class="sub">Spring Boot + S3 호환 저장소. 내 서버에서 운영·백업까지</p>
+      <ul><li>로컬·Oracle Cloud·Cloudflare R2 어디서나 같은 코드로 돌게 만들고, Docker → K3s 순서로 올릴 계획</li></ul>
+      <div class="foot"><span class="tag">Spring Boot</span><span class="tag">S3</span><span class="tag">Docker</span><span class="tag">K3s</span></div>
+    </article>
+
+  </div>
+</section>
+</main>
+
+<footer>김도현 · <a href="https://github.com/egoist-dev03">GitHub</a> · <a href="resume.html">Resume</a></footer>
+
+<script>
+const t=document.getElementById('theme'),r=document.documentElement;
+const show=()=>t.textContent=r.dataset.theme==='dark'?'Light':'Dark';show();
+t.onclick=()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';localStorage.theme=r.dataset.theme;show()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.c.split(' ').includes(b.dataset.f)));
+});
+</script>
+</body>
+</html>

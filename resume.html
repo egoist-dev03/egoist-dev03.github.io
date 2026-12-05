@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김도현 | Resume</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/resume.css">
+</head>
+<body>
+<div class="bar"><a href="./">← 포트폴리오</a><button type="button" onclick="print()">PDF 저장 / 인쇄</button></div>
+<div class="page">
+
+<h1>김도현</h1>
+<p class="role">Backend Engineer &nbsp;|&nbsp; Java·Spring, NestJS, 클라우드 운영</p>
+
+<h2>PERSONAL INFORMATION</h2>
+<dl class="info">
+  <dt>이름</dt><dd>김도현 (Dohyun Kim)</dd>
+  <!-- EMAIL: 사용자가 정하면 넣는다. 전화번호·주소는 공개 페이지에 넣지 않는다 -->
+  <dt>GitHub</dt><dd><a href="https://github.com/egoist-dev03">github.com/egoist-dev03</a></dd>
+  <dt>Portfolio</dt><dd><a href="https://egoist-dev03.github.io">egoist-dev03.github.io</a></dd>
+</dl>
+
+<h2>EDUCATION</h2>
+<div class="row"><div class="d">2022.03 ~ 2028.02</div><div><b>단국대학교 컴퓨터공학과</b> (졸업예정)<br>학점 4.1 / 4.5 (전공 4.1)</div></div>
+
+<h2>EXPERIENCE</h2>
+<div class="row"><div class="d">2025.09 ~ 2027.05</div><div><b>대한민국 공군</b> · 병역 (전역예정)</div></div>
+<div class="row"><div class="d">2025 여름 (2개월)</div><div><b>단국대학교 DKU expert</b> · 사설 클라우드 구축<br><span class="s">서버 8대에 Apache CloudStack 설치(Management Server, NFS 저장소, 네트워크 브리지 2개). VM 생성과 대시보드까지 동작</span></div></div>
+<div class="row"><div class="d">2023.09 ~ 2024.12</div><div><b>단국대학교 컴퓨터 비전 연구실 (김대원 교수)</b> · 학부연구생<br><span class="s">컴퓨터 비전 공부, C 언어</span></div></div>
+
+<h2>PROJECTS</h2>
+<div class="proj">
+  <div class="h"><b>공연 날 안내서 AI</b><span>2026.11</span></div>
+  <p class="sub">원정 K-pop 팬을 위한 공연 날 안내 웹 (KU 캠퍼스타운 AI 글로벌 해커톤 · 2인 팀 · 백엔드·배포·데이터)</p>
+  <p class="stack">NestJS 11 · Prisma 6 · PostgreSQL(Neon) · Vercel · Jest · GitHub Actions</p>
+  <ul>
+    <li><b>콜드 스타트</b>: 21초 → 약 4초, 서버 시작 때 하던 데이터 넣기를 배포 단계로 옮김</li>
+    <li><b>응답 속도</b>: 공연 목록 API 2~3초 → 0.3~0.55초 (메모리 스냅샷 60초 + CDN 캐시), 통계 API는 묶은 쿼리 6개로 시간 초과 해결</li>
+    <li><b>데이터</b>: KOPIS API로 공연 1,243개 매일 수집, 표 26개, 마이그레이션 자동 적용, 서버 시험 86개</li>
+    <li><b>지어내지 않는 답</b>: 공식 공지에 근거가 있을 때만 답하고 근거 공지를 함께 보여 줌</li>
+    <li>커밋 74개 중 45개, 서버 커밋 52개 중 40개 · <a href="https://github.com/egoist-dev03/concert-guide-ai">github.com/egoist-dev03/concert-guide-ai</a></li>
+  </ul>
+</div>
+<div class="proj">
+  <div class="h"><b>MOVIA</b><span>2026.11 ~ 2026.12</span></div>
+  <p class="sub">크리에이터의 춤 영상을 팬의 방에 합성해 주는 앱 (Hack the Audience 2026 · 2인 팀 · 백엔드·영상 워커·기획)</p>
+  <p class="stack">NestJS · Prisma · PostgreSQL · Python · OpenCV · Render</p>
+  <ul>
+    <li><b>장면 빛 맞추기</b>: 팬 영상의 조명색·밝기·채도에 맞춰 합성</li>
+    <li><b>카메라 추적 수정</b>: 고정 카메라에서 크리에이터가 위로 끌려가던 문제를 기준 프레임 직접 비교로 해결</li>
+    <li><b>운영</b>: 운영 서버 15분 자동 점검(GitHub Actions), Dependabot, 편집 렌더를 Render Workflows 작업으로 분리</li>
+    <li><a href="https://github.com/OutSpire-DEV/movia-server">github.com/OutSpire-DEV/movia-server</a></li>
+  </ul>
+</div>
+<div class="proj">
+  <div class="h"><b>리허설</b><span>2026.10</span></div>
+  <p class="sub">지난 연습을 기억하는 AI 면접 코치 (SNU x Croche AI 앱 해커톤 본선 · 1인 · 기획·서버·화면·발표)</p>
+  <p class="stack">Node.js 22 · SSE · Croche Agent SDK</p>
+  <ul>
+    <li><b>경험 장부</b>: 회차마다 말한 경험과 숫자를 남겨 다음 회차 질문의 근거로 씀</li>
+    <li><b>말 바꿈 확인</b>: 시험 대화 12개에서 6건 중 5건 감지, 잘못 짚거나 숫자를 지어낸 경우 0건</li>
+    <li><b>AI 역할 제한</b>: 숫자 비교·저장은 앱이 하고 AI에게 지우기 도구를 주지 않음. 연습 한 회차 1~4원</li>
+    <li><a href="https://github.com/egoist-dev03/rehearsal">github.com/egoist-dev03/rehearsal</a></li>
+  </ul>
+</div>
+<div class="proj">
+  <div class="h"><b>TradingView Lite (진행 중)</b><span>2026.12 ~</span></div>
+  <p class="sub">Java·Spring으로 만드는 주문·체결 백엔드</p>
+</div>
+
+<h2>AWARDS</h2>
+<div class="row"><div class="d">2026.11</div><div>K-AWARDS 2026 학생부 대학부 AI 서비스 혁신 장려상 수상후보 (리허설)</div></div>
+<div class="row"><div class="d">2026.10</div><div>SNU x Croche AI 앱 해커톤 본선 진출, 240팀 중 20팀 (리허설)</div></div>
+<div class="row"><div class="d">—</div><div>공군 제8회 해커톤 장려상 (4인, 머신러닝 담당)</div></div>
+
+<h2>CERTIFICATIONS</h2>
+<div class="row"><div class="d">보유</div><div>정보처리기사 · 네트워크관리사 2급 · SQLD · ADsP</div></div>
+
+<h2>SKILLS</h2>
+<dl class="info">
+  <dt>Languages</dt><dd>Java · TypeScript · JavaScript · Python · C</dd>
+  <dt>Backend</dt><dd>Spring Boot · NestJS · Node.js · Prisma · PostgreSQL</dd>
+  <dt>Infra</dt><dd>Linux · Docker · GitHub Actions · Vercel · Render · Apache CloudStack</dd>
+</dl>
+
+</div>
+</body>
+</html>
