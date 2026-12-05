@@ -30,6 +30,12 @@
     <a class="btn" href="https://github.com/egoist-dev03">GitHub</a>
     <a class="btn" href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a>
   </div>
+  <div class="stats">
+    <div class="stat"><b>21초 → 4초</b><span>공연 안내 서비스 첫 응답</span></div>
+    <div class="stat"><b>정확히 +40</b><span>MOVIA 좋아요 동시 600요청</span></div>
+    <div class="stat"><b>240팀 중 20팀</b><span>SNU x Croche 해커톤 본선 (1인)</span></div>
+    <div class="stat"><b>서버 약 8대</b><span>CloudStack 사설 클라우드 구축</span></div>
+  </div>
 </header>
 
 <section id="about" class="about">
@@ -99,7 +105,7 @@
 
     <article class="card" data-c="backend infra">
       <div class="when">2026.11 · 2인 팀 · 백엔드·배포</div>
-      <h3>공연 날 안내서 AI</h3>
+      <h3><a href="projects/concert-guide.html">공연 날 안내서 AI</a></h3>
       <p class="sub">원정 K-pop 팬을 위한 공연 날 안내 웹 (KU 캠퍼스타운 AI 글로벌 해커톤)</p>
       <ul>
         <li><b>콜드 스타트</b>: 21초 → 약 4초. 서버가 켜질 때 하던 데이터 넣기를 배포 단계로 옮김</li>
@@ -108,24 +114,26 @@
         <li><b>지어내지 않는 답</b>: 공식 공지에 근거가 없으면 「확인된 정보 없음」</li>
         <li>KOPIS API로 공연 1,243개 매일 수집, 서버 시험 86개 (Jest e2e, GitHub Actions)</li>
       </ul>
+      <p style="margin:0 0 10px"><a class="more" href="projects/concert-guide.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Vercel</span><a class="go" href="https://github.com/egoist-dev03/concert-guide-ai">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-c="backend infra ai">
       <div class="when">2026.11 ~ 12 · 2인 팀 · 백엔드·워커·기획</div>
-      <h3>MOVIA</h3>
+      <h3><a href="projects/movia.html">MOVIA</a></h3>
       <p class="sub">크리에이터의 춤 영상을 팬의 방에 합성해 주는 앱 (Hack the Audience 2026)</p>
       <ul>
         <li><b>장면 빛 맞추기</b>: 팬 영상의 조명색·밝기·채도에 맞춰 크리에이터를 합성</li>
         <li><b>카메라 추적 수정</b>: 고정 카메라에서 크리에이터가 점점 위로 끌려가던 문제를 기준 프레임과 직접 비교해 고침</li>
         <li><b>운영</b>: 운영 서버 15분 자동 점검(GitHub Actions), Dependabot, 편집 렌더를 Render Workflows 작업으로</li>
       </ul>
+      <p style="margin:0 0 10px"><a class="more" href="projects/movia.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">NestJS</span><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Render</span><a class="go" href="https://github.com/OutSpire-DEV/movia-server">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-c="ai backend">
       <div class="when">2026.10 · 1인</div>
-      <h3>리허설</h3>
+      <h3><a href="projects/rehearsal.html">리허설</a></h3>
       <p class="sub">지난 연습을 기억하는 AI 면접 코치 (SNU x Croche AI 앱 해커톤 본선)</p>
       <ul>
         <li><b>경험 장부</b>: 회차가 바뀌어도 내가 말한 경험과 숫자를 남기고, 다음 회차에 근거로 질문</li>
@@ -133,18 +141,20 @@
         <li><b>AI에게는 판단만</b>: 숫자 비교·저장은 앱이, 지우기 도구는 주지 않음</li>
         <li>비용: 연습 한 회차 1~4원</li>
       </ul>
+      <p style="margin:0 0 10px"><a class="more" href="projects/rehearsal.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">Node.js</span><span class="tag">SSE</span><span class="tag">Agent SDK</span><a class="go" href="https://github.com/egoist-dev03/rehearsal">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-c="infra">
       <div class="when">2025 여름 · 2개월 · DKU expert</div>
-      <h3>사설 클라우드 구축</h3>
+      <h3><a href="projects/private-cloud.html">사설 클라우드 구축</a></h3>
       <p class="sub">학교 서버실에서 Apache CloudStack으로 사설 클라우드 설치</p>
       <ul>
         <li>서버 8대, Ubuntu 24.04에 CloudStack Management Server와 NFS 저장소</li>
         <li>네트워크 브리지 2개(관리망·바깥망) 설정</li>
         <li><b>막힌 것</b>: 브리지가 연동되지 않아 VM이 뜨지 않음, 구성 요소 하나의 버전이 맞지 않음 → 고쳐서 VM 생성과 대시보드까지 동작</li>
       </ul>
+      <p style="margin:0 0 10px"><a class="more" href="projects/private-cloud.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">Linux</span><span class="tag">CloudStack</span><span class="tag">NFS</span></div>
     </article>
 

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공연 날 안내서 AI | 김도현</title>
+<meta name="description" content="공연 날 안내서 AI: NestJS·Prisma·PostgreSQL 백엔드, Vercel 서버리스 배포, KOPIS 공연 1,243개 수집. 콜드 스타트 21초 → 약 4초.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="../">김도현</a>
+  <a class="l" href="../#projects">Projects</a>
+  <a class="l" href="../resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+
+<main id="main" class="d">
+<div class="crumb"><a href="../#projects">Projects</a> / Backend · Infra</div>
+<header class="ph">
+  <h1>공연 날 안내서 AI</h1>
+  <p class="sub">원정 온 K-pop 팬이 링크 하나로 공지·현장 정보·지도를 보고, 물어보면 공식 공지에 근거해서만 답하는 웹</p>
+  <dl class="meta">
+    <dt>기간</dt><dd>2026.11 · KU 캠퍼스타운 AI 글로벌 해커톤</dd>
+    <dt>팀 · 역할</dt><dd>2인 팀 · <b>백엔드, 배포, 데이터 수집</b> (화면 일부는 팀원)</dd>
+    <dt>기여</dt><dd>커밋 74개 중 45개, 서버(<code>server/</code>) 커밋 52개 중 40개</dd>
+    <dt>링크</dt><dd><a href="https://github.com/egoist-dev03/concert-guide-ai">GitHub ↗</a></dd>
+    <dt>Stack</dt><dd><span class="tag">NestJS 11</span><span class="tag">TypeScript</span><span class="tag">Prisma 6</span><span class="tag">PostgreSQL (Neon)</span><span class="tag">Vercel 서버리스</span><span class="tag">Jest e2e</span><span class="tag">GitHub Actions</span><span class="tag">KOPIS API</span></dd>
+  </dl>
+</header>
+
+<section>
+  <h2>Impact</h2>
+  <div class="impact">
+    <div><b>21초 → 약 4초</b><span>첫 응답(콜드 스타트). 데이터 넣기를 배포 단계로</span></div>
+    <div><b>2~3초 → 0.3~0.55초</b><span>공연 목록 API. 메모리 스냅샷 60초</span></div>
+    <div><b>1,243개</b><span>KOPIS 공식 API로 모은 공연. 매일 03:00 새 공연만</span></div>
+    <div><b>86개</b><span>서버 시험. 시험마다 새 DB, GitHub Actions</span></div>
+    <div><b>20 / 20</b><span>물어보기 샘플 문항 정답. 근거 없으면 답하지 않음</span></div>
+    <div><b>4개 공연</b><span>실제 공연 날 링크를 배포해 운영</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Background</h2>
+  <p>공연장 앞은 수만 명이 한 기지국을 나눠 쓰는 곳입니다. 해외에서 온 팬은 티켓 수령, 입장, 반입 금지 물품 같은 공지를 한국어로 찾아야 하고, 공지는 공연 직전에 바뀌기도 합니다.</p>
+  <p>그래서 기술 목표를 <b>"사람이 몰리고 전파가 약한 가장 나쁜 순간에도 열리는 화면"</b>으로 잡았습니다. 기능 수를 늘리는 것보다 이쪽을 먼저 했습니다. 틀린 안내는 팬이 공연을 못 보게 만들기 때문에, 질문에는 공식 공지에 근거가 있을 때만 답하게 했습니다.</p>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <figure>
+    <svg class="dg" viewBox="0 0 720 270" role="img" aria-label="전체 구조: 팬의 폰, Vercel CDN, NestJS API, PostgreSQL, KOPIS, 운영자 화면">
+      <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0 L8 4 L0 8z"/></marker></defs>
+      <rect x="15" y="25" width="160" height="86" rx="10"/><text x="95" y="52" text-anchor="middle" font-weight="700">팬의 폰 (웹앱)</text><text class="s" x="95" y="74" text-anchor="middle">서비스 워커 저장본</text><text class="s" x="95" y="92" text-anchor="middle">설치·로그인 없음</text>
+      <rect x="275" y="25" width="160" height="86" rx="10"/><text x="355" y="52" text-anchor="middle" font-weight="700">Vercel CDN</text><text class="s" x="355" y="74" text-anchor="middle">공지·현장 5초, 목록 1분</text><text class="s" x="355" y="92" text-anchor="middle">죽어도 직전 답 최대 하루</text>
+      <rect class="me" x="535" y="25" width="170" height="86" rx="10"/><text x="620" y="52" text-anchor="middle" font-weight="700">NestJS API</text><text class="s" x="620" y="74" text-anchor="middle">서버리스 함수 1개</text><text class="s" x="620" y="92" text-anchor="middle">메모리 스냅샷 60초</text>
+      <rect class="me" x="535" y="170" width="170" height="78" rx="10"/><text x="620" y="198" text-anchor="middle" font-weight="700">PostgreSQL (Neon)</text><text class="s" x="620" y="220" text-anchor="middle">Prisma · 표 26개</text>
+      <rect class="me" x="275" y="170" width="160" height="78" rx="10"/><text x="355" y="198" text-anchor="middle" font-weight="700">KOPIS 공식 API</text><text class="s" x="355" y="220" text-anchor="middle">매일 03:00 새 공연</text>
+      <rect x="15" y="170" width="160" height="78" rx="10"/><text x="95" y="198" text-anchor="middle" font-weight="700">운영자 · /stats</text><text class="s" x="95" y="220" text-anchor="middle">공지 게시 · 사용 기록</text>
+      <path d="M175 68 H271" marker-end="url(#a)"/><path d="M435 68 H531" marker-end="url(#a)"/><path d="M620 111 V166" marker-end="url(#a)"/><path d="M435 209 H531" marker-end="url(#a)"/><path d="M175 190 C 300 140, 450 140, 531 90" stroke-dasharray="4 3" marker-end="url(#a)"/>
+    </svg>
+    <figcaption>파란 테두리가 제가 맡은 부분입니다. 화면은 CDN과 폰 저장본으로 열리고, 서버는 캐시가 비었을 때만 일합니다.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>부분</th><th>쓴 기술</th><th>맡은 일</th></tr></thead>
+    <tbody>
+      <tr><td>서버</td><td>NestJS 11, Vercel 서버리스 함수 1개</td><td>공연·공지·현장 정보 API, 물어보기, 통계, 짧은 주소</td></tr>
+      <tr><td>DB</td><td>PostgreSQL(Neon) + Prisma 6</td><td>공연, 공지, 현장 정보, 사용 기록. 마이그레이션 0001~0008을 배포 때 자동 적용</td></tr>
+      <tr><td>수집</td><td>KOPIS 공식 API, OSM</td><td>배포 때 60일치 전체, 매일 03:00(KST) 새 공연만 (50초 안에 끝냄)</td></tr>
+      <tr><td>시험</td><td>Jest e2e, GitHub Actions</td><td>시험마다 새 DB를 만들어 86개. 가짜 KOPIS 서버로 수집도 시험</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Contributions</h2>
+
+  <h3>1. 몰릴 때 버티는 캐시 3단</h3>
+  <p>공연장 앞 사람들은 같은 시간에 같은 공연 정보를 봅니다. 한 번 만든 답을 나눠 주면 되므로 캐시를 세 단으로 두었습니다.</p>
+  <table>
+    <thead><tr><th>단계</th><th>어디서</th><th>보관 시간</th></tr></thead>
+    <tbody>
+      <tr><td>① CDN</td><td>Vercel 가장자리 서버</td><td>공지·현장 5초, 공연 상세 10초, 목록 1분. <code>stale-if-error=86400</code></td></tr>
+      <tr><td>② 서버 메모리 스냅샷</td><td>NestJS 함수 안</td><td>60초. 만료돼도 옛 답을 먼저 주고 뒤에서 새로 만듦</td></tr>
+      <tr><td>③ 폰</td><td>서비스 워커 · localStorage</td><td>네트워크가 안 될 때</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>관객이 1명이든 몇만 명이든 서버에는 공지 기준 <b>5초에 한 번 정도</b>만 요청이 갑니다.</li>
+    <li>운영자 화면, 통계, cron 주소는 캐시에서 뺐습니다 (<code>cdnTtl()</code>).</li>
+  </ul>
+
+  <h3>2. 지어내지 않는 물어보기 (<code>/api/ask</code>)</h3>
+  <ol>
+    <li>글자 종류로 질문 언어(일·한·영·중)를 가립니다.</li>
+    <li>「受け取り ↔ 수령」, 「持ち込め ↔ 반입」처럼 공연 현장 말을 잇는 분야 사전으로 질문 뜻을 맞춥니다. 활용형도 넣었습니다.</li>
+    <li>그 공연에 등록된 공식 공지에서만 찾고, 회차(날짜)와 티켓 종류도 맞춥니다.</li>
+    <li>답 아래에 근거 공지와 게시 시각을 보여 줍니다.</li>
+    <li>근거가 없으면 「공지에 없는 내용」이라고 하고 공식 문의처를 알려 줍니다. 공지끼리 엇갈리면 엇갈린다고 말합니다.</li>
+  </ol>
+  <p>LLM으로 바로 답하지 않은 이유는, 수령 마감 시각 하나만 지어내도 팬이 공연을 못 보기 때문입니다. 질문마다 LLM을 부르면 비용과 대기 시간도 함께 커집니다. LLM 문장 다듬기는 끼울 자리만 만들고 꺼 두었습니다.</p>
+
+  <h3>3. 공연 데이터 수집과 지킨 규칙</h3>
+  <ul>
+    <li>KOPIS 공식 API로 공연 <b>1,243개</b>를 모으고, 모든 공연에 같은 틀의 안내가 자동으로 생기게 했습니다.</li>
+    <li>cron 주소는 Bearer 비밀값(<code>CRON_SECRET</code>)이 맞아야 실행됩니다. KOPIS 키와 DB 주소는 Vercel 환경 변수에만 둡니다.</li>
+    <li>포스터 그림은 KOPIS 그림 주소만 서버가 중계합니다(<code>/api/kimg</code>). 다른 주소는 400으로 거절해서, 아무 그림이나 받아 오는 통로가 되지 않게 했습니다.</li>
+    <li>예매처·방송사·X는 약관상 수집하지 않고 링크만 겁니다.</li>
+  </ul>
+
+  <h3>4. 보안과 사용 기록</h3>
+  <table>
+    <thead><tr><th>위험</th><th>막은 방법</th></tr></thead>
+    <tbody>
+      <tr><td>관리자 토큰 알아내기</td><td>시간이 일정한 비교(<code>timingSafeEqual</code>)로 응답 시간 차이를 없앰</td></tr>
+      <tr><td>토큰 맞히기 반복</td><td>IP마다 1분 120번이 넘으면 429. IP는 메모리에만 잠깐 둠</td></tr>
+      <tr><td>관리 화면 스크립트 끼워 넣기</td><td>CSP(외부 스크립트 금지), 외부 라이브러리 없이 HTML 한 장</td></tr>
+    </tbody>
+  </table>
+  <p>사용 기록은 화면이 닫힐 때도 가도록 <code>sendBeacon</code>으로 보내고, 서버가 모아서 한꺼번에 저장합니다. 이름·연락처·IP는 저장하지 않고 기기마다 무작위 번호만 둡니다. 짧은 주소마다 꼬리표를 달아 X와 팬카페 중 어디서 들어왔는지 셉니다.</p>
+</section>
+
+<section>
+  <h2>Troubleshooting</h2>
+
+  <div class="ts"><h3>첫 응답이 21초 걸림</h3><dl>
+    <dt class="p">문제</dt><dd>서버리스 함수가 처음 켜질 때 첫 응답이 21초 걸렸습니다.</dd>
+    <dt class="c">원인</dt><dd>서버가 켜질 때마다 마이그레이션 확인과 공연 데이터 넣기를 하고 있었습니다.</dd>
+    <dt class="f">해결</dt><dd>이 일을 배포 단계(<code>vercel-build.js</code>)로 옮겨서, 서버는 켜질 때 할 일이 없게 했습니다.</dd>
+    <dt class="r">결과</dt><dd><b>21초 → 약 4초</b></dd>
+  </dl></div>
+
+  <div class="ts"><h3>공지 실시간 알림(SSE)이 일부 사람에게만 감</h3><dl>
+    <dt class="p">문제</dt><dd>운영자가 공지를 올려도 어떤 팬 화면에는 바뀐 공지가 오지 않았습니다.</dd>
+    <dt class="c">원인</dt><dd>서버리스는 요청마다 함수가 여러 개로 나뉘고 메모리를 나눠 쓰지 않습니다. A 함수에 올린 공지는 B 함수에 연결된 사람에게 가지 않았습니다.</dd>
+    <dt class="f">해결</dt><dd>SSE를 빼고, 화면이 <b>20초(±5초 흔들기)</b>마다 가볍게 확인해서 바뀐 것만 다시 그리게 했습니다. 흔들기는 모두가 같은 순간에 요청하지 않게 하려는 것이고, 확인 요청도 CDN이 받으므로 서버 부담은 거의 그대로입니다.</dd>
+    <dt class="r">결과</dt><dd>운영자가 올린 공지가 공연 날 화면에 <b>30초 안에</b> 도착하는 것을 시험으로 확인했습니다.</dd>
+  </dl></div>
+
+  <div class="ts"><h3>통계 API 시간 초과</h3><dl>
+    <dt class="p">문제</dt><dd>운영 통계 화면(<code>/stats</code>)이 시간 초과로 열리지 않았습니다.</dd>
+    <dt class="c">원인</dt><dd>공연마다 쿼리를 4~5번 보내고 있었습니다. 공연이 1,200개라 DB 왕복이 수천 번이었습니다.</dd>
+    <dt class="f">해결</dt><dd>공연별로 돌던 쿼리를 묶어서 <b>쿼리 6개를 동시에</b> 실행하게 바꿨습니다.</dd>
+    <dt class="r">결과</dt><dd>시간 초과 → 정상 응답</dd>
+  </dl></div>
+
+  <div class="ts"><h3>공연 목록 API가 2~3초</h3><dl>
+    <dt class="p">문제</dt><dd>첫 화면의 공연 목록이 2~3초 걸렸습니다.</dd>
+    <dt class="c">원인</dt><dd>요청마다 DB에서 목록을 새로 만들고 있었습니다. 목록은 모두에게 같은 내용입니다.</dd>
+    <dt class="f">해결</dt><dd>서버 메모리 스냅샷(60초)을 두고, 만료돼도 옛 답을 먼저 준 뒤 뒤에서 새로 만들게 했습니다.</dd>
+    <dt class="r">결과</dt><dd><b>0.3~0.55초</b></dd>
+  </dl></div>
+
+  <div class="ts"><h3>물어보기 1문항 오답</h3><dl>
+    <dt class="p">문제</dt><dd>샘플 20문항 첫 채점에서 19개만 맞았습니다.</dd>
+    <dt class="c">원인</dt><dd>일본어 동사의 활용형 하나가 분야 사전에 없어서 근거 공지를 찾지 못했습니다.</dd>
+    <dt class="f">해결</dt><dd>틀린 활용형을 사전에 넣었습니다.</dd>
+    <dt class="r">결과</dt><dd><b>20 / 20</b>. 단, 샘플 공지 기준이라 실제 공연 정확도는 기록으로 다시 봐야 합니다.</dd>
+  </dl></div>
+</section>
+
+<section>
+  <h2>아직 안 된 것</h2>
+  <ul>
+    <li>대규모 부하 시험 숫자가 없습니다. 캐시 구조상 버틸 것으로 보지만, k6로 직접 잴 계획입니다.</li>
+    <li>화면이 꺼진 사람에게는 알림이 가지 않습니다(웹 푸시 없음).</li>
+    <li>공연장 주변 지도 파일은 2곳만 있습니다.</li>
+  </ul>
+</section>
+
+<div class="pn"><a href="../#projects">← 프로젝트 목록</a><a href="movia.html">MOVIA →</a></div>
+</main>
+<footer>김도현 · <a href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a> · <a href="https://github.com/egoist-dev03">GitHub</a></footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVIA | 김도현</title>
+<meta name="description" content="MOVIA: 크리에이터의 춤 영상을 팬의 방에 합성하는 앱. NestJS API, Python·OpenCV 합성 워커, Render Workflows, 동시성 시험.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="../">김도현</a>
+  <a class="l" href="../#projects">Projects</a>
+  <a class="l" href="../resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+
+<main id="main" class="d">
+<div class="crumb"><a href="../#projects">Projects</a> / Backend · Infra · Vision</div>
+<header class="ph">
+  <h1>MOVIA</h1>
+  <p class="sub">크리에이터의 춤 영상을 팬이 찍은 영상 속 방에 합성해 주는 앱. 사진 부스 프레임의 영상 버전</p>
+  <dl class="meta">
+    <dt>기간</dt><dd>2026.11 ~ 2026.12 · Hack the Audience 2026</dd>
+    <dt>팀 · 역할</dt><dd>2인 팀 · <b>백엔드, 영상 합성 워커, 기획</b> (웹 화면은 팀원)</dd>
+    <dt>기여</dt><dd>서버 저장소(<code>movia-server</code>) 전체: API, 배경 제거·합성 워커, 편집 렌더, 배포·운영</dd>
+    <dt>링크</dt><dd><a href="https://github.com/OutSpire-DEV/movia-server">GitHub ↗</a> · <a href="https://movia-web.onrender.com">실제 앱 ↗</a></dd>
+    <dt>Stack</dt><dd><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">PostgreSQL 16</span><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">ffmpeg</span><span class="tag">Render Workflows</span><span class="tag">Cloudflare R2</span><span class="tag">GitHub Actions</span><span class="tag">k6</span></dd>
+  </dl>
+</header>
+
+<figure>
+  <img src="../assets/img/movia-result.jpg" alt="서버 합성 결과 네 장면: 서로 다른 배경 영상에 두 사람이 함께 춤추는 모습" width="640" height="360" loading="lazy">
+  <figcaption>서버 합성 결과 예시. 배경과 사람은 CC 라이선스 시험 영상입니다.</figcaption>
+</figure>
+
+<section>
+  <h2>Impact</h2>
+  <div class="impact">
+    <div><b>정확히 +40</b><span>40명이 같은 영상에 15번씩 동시에 좋아요 (600요청)</span></div>
+    <div><b>p95 57.5ms</b><span>k6 4,190요청, 오류 0 (2 vCPU)</span></div>
+    <div><b>85개 · 91.8%</b><span>서버 시험과 줄 커버리지. 80% 밑이면 CI 실패</span></div>
+    <div><b>15분마다</b><span>운영 서버 자동 점검. 실패하면 메일</span></div>
+    <div><b>작업당 1번</b><span>영상 작업마다 Render Workflows 실행 하나. 죽으면 다시 가져감</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Background</h2>
+  <p>팬은 좋아하는 크리에이터와 같은 공간에서 춤추는 영상을 남기고 싶어 합니다. 크리에이터가 춤 영상을 올리면 사람만 오려 낸 '프레임'이 되고, 팬은 프레임을 골라 자기 방을 찍으면 크리에이터가 옆에서 같이 춤추는 영상이 됩니다.</p>
+  <p>휴대폰 미리보기는 단순히 겹쳐 보여 주면 되지만, 게시할 영상은 달라야 했습니다. 카메라가 흔들리면 크리에이터도 배경과 함께 움직여야 하고, 팬의 방 조명에 맞춰 색이 바뀌어야 하고, 팬이 앞에 서면 크리에이터를 가려야 합니다. 저가 안드로이드 폰에서 실시간으로 하기 어려운 일이라 <b>게시용 영상은 서버에서 합성</b>하기로 했습니다.</p>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <figure>
+    <svg class="dg" viewBox="0 0 720 300" role="img" aria-label="구조: 폰 웹앱, NestJS API, PostgreSQL, Cloudflare R2, Render Workflows, GitHub Actions">
+      <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0 L8 4 L0 8z"/></marker></defs>
+      <rect x="15" y="110" width="150" height="80" rx="10"/><text x="90" y="140" text-anchor="middle" font-weight="700">폰 (PWA)</text><text class="s" x="90" y="162" text-anchor="middle">미리보기 · 녹화</text>
+      <rect class="me" x="285" y="20" width="160" height="80" rx="10"/><text x="365" y="50" text-anchor="middle" font-weight="700">NestJS API</text><text class="s" x="365" y="72" text-anchor="middle">상태 없음 · JWT</text>
+      <rect class="me" x="555" y="20" width="150" height="80" rx="10"/><text x="630" y="50" text-anchor="middle" font-weight="700">PostgreSQL</text><text class="s" x="630" y="72" text-anchor="middle">Prisma · CHECK 제약</text>
+      <rect x="285" y="200" width="160" height="80" rx="10"/><text x="365" y="230" text-anchor="middle" font-weight="700">Cloudflare R2</text><text class="s" x="365" y="252" text-anchor="middle">영상 · 프레임</text>
+      <rect class="me" x="555" y="200" width="150" height="80" rx="10"/><text x="630" y="226" text-anchor="middle" font-weight="700">Render Workflows</text><text class="s" x="630" y="246" text-anchor="middle">프레임 · 합성 · 렌더</text><text class="s" x="630" y="264" text-anchor="middle">작업마다 실행 1번</text>
+      <path d="M165 135 L281 70" marker-end="url(#a)"/><text class="s" x="150" y="84">REST + JWT</text>
+      <path d="M165 170 L281 230" marker-end="url(#a)"/><text class="s" x="120" y="236">서명 URL로 직접 PUT</text>
+      <path d="M445 60 H551" marker-end="url(#a)"/>
+      <path d="M445 85 L560 200" marker-end="url(#a)"/><text class="s" x="505" y="130">run 시작</text>
+      <path d="M555 240 H449" marker-end="url(#a)"/><text class="s" x="460" y="232">결과 PUT</text>
+    </svg>
+    <figcaption>영상 바이트는 API를 거치지 않습니다. API는 서명 URL을 주고 상태만 기록하므로, 작은 서버 하나로 업로드를 많이 받을 수 있습니다.</figcaption>
+  </figure>
+  <ul>
+    <li><b>업로드</b>: 서명 URL로 R2에 바로 올리고, 100MB가 넘으면 8MB 조각 멀티파트(조각별 재시도). <code>complete</code> 때 파일이 실제로 있는지 확인합니다.</li>
+    <li><b>무거운 작업</b>: 프레임 만들기, 합성, 편집 렌더가 생기면 API가 그 작업 하나만 처리하는 Workflows 실행을 띄웁니다(작업당 4 CPU·8GB). 설정이 없으면 같은 코드가 상시 워커로 돕니다.</li>
+    <li><b>워커 인증</b>: 워커는 별도 토큰(<code>X-Worker-Token</code>)을 쓰고 작업 하나의 서명 URL만 받습니다. 저장소 키는 갖지 않습니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Contributions</h2>
+
+  <h3>1. 한 장면처럼 보이는 서버 합성 (Python · OpenCV)</h3>
+  <table>
+    <thead><tr><th>단계</th><th>방법</th></tr></thead>
+    <tbody>
+      <tr><td>배치</td><td>팬의 발과 키를 찾아 크리에이터를 같은 바닥선, 비슷한 키로 옆 빈 쪽에 세웁니다. 팬이 촬영 화면에서 끌어 놓은 위치·크기도 받아 실제 발 위치로 바꿉니다.</td></tr>
+      <tr><td>빛 맞추기</td><td>밝기·대비는 같은 빛을 받는 팬의 몸을 따르고, 빛 색은 벽·바닥처럼 가장 무채색인 화소 1/4에서 읽어 옮깁니다. 채도는 장면에 맞춰 0.8~1.2배. 크리에이터 쪽은 매 프레임 다시 재서 원본의 무대 조명도 처리합니다.</td></tr>
+      <tr><td>카메라 따라가기</td><td>배경 특징점으로 손떨림과 패닝을 추적해 크리에이터가 배경과 함께 움직입니다.</td></tr>
+      <tr><td>앞뒤 · 마무리</td><td>팬이 더 가까우면 크리에이터를 가립니다. 흐림·노이즈, 발밑 그림자를 맞추고 카메라 소리는 그대로 둡니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. 같은 요청이 한꺼번에 와도 숫자가 맞게</h3>
+  <p>더블 탭, 네트워크 재시도, 워커 여러 대 때문에 같은 요청은 동시에 옵니다. 상황마다 막는 방법을 정하고 동시 요청 시험을 붙였습니다.</p>
+  <table>
+    <thead><tr><th>상황</th><th>처리</th><th>시험</th></tr></thead>
+    <tbody>
+      <tr><td>좋아요·저장·팔로우 연타</td><td><code>ON CONFLICT DO NOTHING</code>, 실제로 넣은 경우만 같은 트랜잭션에서 +1</td><td>같은 사람 50번 → 1</td></tr>
+      <tr><td>워커 여러 대가 작업 가져가기</td><td><code>FOR UPDATE SKIP LOCKED</code> + 임대 15분, 3번 실패하면 FAILED</td><td>작업 5개 · 워커 12대 → 서로 다른 5개</td></tr>
+      <tr><td>게시물 POST 재시도</td><td><code>Idempotency-Key</code>. 같은 키·같은 내용이면 처음 응답 그대로, 다른 내용이면 422</td><td>같은 키 5번 동시 → 게시물 1개</td></tr>
+      <tr><td>두 기기에서 같은 글 수정</td><td>응답의 <code>version</code>을 보내고, 그 사이 바뀌었으면 409</td><td>10번 동시 → 1번만 성공</td></tr>
+      <tr><td>조회수</td><td>DB에서 <code>viewCount = viewCount + 1</code></td><td>100번 동시 → 정확히 +100</td></tr>
+      <tr><td>숫자가 음수</td><td>DB <code>CHECK (likeCount &gt;= 0)</code> 제약으로 쓰기 자체를 막음</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. 배포와 운영</h3>
+  <ul>
+    <li><b>CI/CD</b>: 푸시마다 타입 검사, 실제 Postgres로 단위·e2e 시험, 커버리지 기준(줄 80%). 통과하면 Render가 배포하고, 배포 전에 <code>prisma migrate deploy</code>, <code>/health</code>가 200이어야 트래픽이 넘어갑니다.</li>
+    <li><b>되돌리기</b>: 마이그레이션은 추가만 하고 이름 바꾸기·삭제를 하지 않습니다. 그래서 Render의 Rollback으로 직전 배포에 바로 돌아갈 수 있습니다.</li>
+    <li><b>감시</b>: <code>/health/deep</code>에서 대기열 수, 가장 오래 기다린 작업, 24시간 실패 수를 봅니다. GitHub Actions가 15분마다 운영 서버를 점검하고, 합성이 10분 넘게 밀리거나 24시간 실패가 5건을 넘으면 알립니다.</li>
+    <li><b>안전한 종료</b>: SIGTERM을 받으면 헬스체크가 503을 돌려 새 요청을 막고, 진행 중 요청을 5초 동안 마무리한 뒤 DB 연결을 닫습니다.</li>
+    <li><b>요청 제한</b>: 로그인 사용자는 사용자 단위, 손님은 IP 단위. 사용자당 합성·렌더는 동시에 2개까지만 돌게 해서 비용이 새지 않게 했습니다.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Troubleshooting</h2>
+
+  <div class="ts"><h3>고정 카메라인데 크리에이터가 점점 위로 끌려감</h3><dl>
+    <dt class="p">문제</dt><dd>운영에서 나온 첫 합성 영상을 프레임마다 보니, 카메라가 고정인데도 크리에이터가 조금씩 위로 올라갔습니다.</dd>
+    <dt class="c">원인</dt><dd>카메라 움직임을 바로 앞 프레임과 비교해서 이어 붙이고 있었습니다. 프레임마다 생기는 작은 추적 오차가 계속 쌓였습니다.</dd>
+    <dt class="f">해결</dt><dd>매 프레임을 <b>기준 프레임과 직접 비교</b>하게 바꿨습니다. 기준은 배경이 너무 많이 바뀔 때만 새로 잡습니다.</dd>
+    <dt class="r">결과</dt><dd>고정 카메라에서는 제자리에 있고, 실제 패닝과 손떨림은 따라갑니다.</dd>
+  </dl></div>
+
+  <div class="ts"><h3>미리보기와 다른 위치에 합성됨</h3><dl>
+    <dt class="p">문제</dt><dd>촬영 화면에서 놓은 자리와 결과 영상 속 크리에이터 위치가 달랐고, 몸 일부가 화면 밖으로 잘리기도 했습니다.</dd>
+    <dt class="c">원인</dt><dd>기본 배치의 가운데 좌표를 발 위치로 바꾸는 변환이 틀렸고, 몸 전체를 찾는 단계가 없었습니다.</dd>
+    <dt class="f">해결</dt><dd>변환을 고치고, 영상 전체에서 크리에이터의 실제 발 위치와 키를 재서 몸 전체가 화면 안에 들어오게 했습니다.</dd>
+    <dt class="r">결과</dt><dd>미리보기의 프레임 박스와 결과가 맞습니다.</dd>
+  </dl></div>
+
+  <div class="ts"><h3>Render Workflows에 작업이 하나도 등록되지 않음</h3><dl>
+    <dt class="p">문제</dt><dd>Workflows 서비스는 빌드가 됐는데 작업 목록이 비어 있었습니다.</dd>
+    <dt class="c">원인</dt><dd>mediapipe를 설치하면서 화면용 OpenCV가 headless 판을 덮어썼고, 서버에 없는 libGL을 찾다가 시작 단계에서 실패했습니다.</dd>
+    <dt class="f">해결</dt><dd>빌드 스크립트(<code>build_workflows.sh</code>)에서 headless OpenCV로 되돌리게 했습니다.</dd>
+    <dt class="r">결과</dt><dd>12월 1일 운영에서 첫 프레임이 끝까지 처리됐습니다 (업로드 → R2 → <code>make_frame</code> 실행 → READY).</dd>
+  </dl></div>
+</section>
+
+<section>
+  <h2>처리 비용 (추정)</h2>
+  <p class="note">Render Workflows는 초 단위 과금입니다(4 CPU·8GB = 시간당 $1.00). 2 vCPU에서 6.2초 영상 합성이 64초 걸린 값을 바탕으로 추정했습니다.</p>
+  <table>
+    <thead><tr><th>작업</th><th>계산 시간 (추정)</th><th>비용</th></tr></thead>
+    <tbody>
+      <tr><td>팬 합성, 60초 영상</td><td>4 CPU에서 약 5분</td><td>약 $0.09</td></tr>
+      <tr><td>크리에이터 프레임, 60초 영상 (한 번 만들면 모든 팬이 재사용)</td><td>약 45분</td><td>약 $0.75</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>아직 안 된 것</h2>
+  <ul>
+    <li>사람 오려 내기가 CPU에서 돌아 프레임당 1~2초 걸립니다. GPU 경로는 코드만 있습니다.</li>
+    <li>신고는 저장되지만 관리자 검토 화면이 없습니다.</li>
+    <li>팬의 발이 탁자 같은 물건에 가려지면 바닥선을 잘못 읽을 수 있습니다.</li>
+  </ul>
+</section>
+
+<div class="pn"><a href="concert-guide.html">← 공연 날 안내서 AI</a><a href="rehearsal.html">리허설 →</a></div>
+</main>
+<footer>김도현 · <a href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a> · <a href="https://github.com/egoist-dev03">GitHub</a></footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

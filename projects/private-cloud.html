@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사설 클라우드 구축 | 김도현</title>
+<meta name="description" content="단국대 DKU expert: 학교 서버실 서버 약 8대에 Apache CloudStack 사설 클라우드 구축. Management Server, NFS, 리눅스 브리지.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="../">김도현</a>
+  <a class="l" href="../#projects">Projects</a>
+  <a class="l" href="../resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+
+<main id="main" class="d">
+<div class="crumb"><a href="../#projects">Projects</a> / Infra</div>
+<header class="ph">
+  <h1>사설 클라우드 구축</h1>
+  <p class="sub">학교 서버실의 서버에 Apache CloudStack을 설치해 VM을 만드는 사설 클라우드를 세움</p>
+  <dl class="meta">
+    <dt>기간</dt><dd>2025 여름 (2개월) · 단국대학교 DKU expert</dd>
+    <dt>팀 · 역할</dt><dd>교수 1명, 학부연구생 4명, expert 약 6명 중 <b>expert</b> · 내 담당 서버의 Management Server와 저장소 연동</dd>
+    <dt>Stack</dt><dd><span class="tag">Ubuntu 24.04</span><span class="tag">Apache CloudStack</span><span class="tag">NFS</span><span class="tag">Linux bridge</span></dd>
+  </dl>
+</header>
+
+<section>
+  <h2>Impact</h2>
+  <div class="impact">
+    <div><b>서버 약 8대</b><span>USB로 운영체제 설치부터 직접</span></div>
+    <div><b>VM 생성 · 대시보드</b><span>끝까지 정상 동작</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <figure>
+    <svg class="dg" viewBox="0 0 720 230" role="img" aria-label="구조: CloudStack Management Server, NFS 저장소, 다른 서버들, 관리망 cloudbr0, 바깥망 cloudbr1">
+      <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0 L8 4 L0 8z"/></marker></defs>
+      <rect class="me" x="20" y="30" width="200" height="80" rx="10"/><text x="120" y="60" text-anchor="middle" font-weight="700">Management Server</text><text class="s" x="120" y="82" text-anchor="middle">내 담당 서버 · 대시보드</text>
+      <rect class="me" x="20" y="135" width="200" height="70" rx="10"/><text x="120" y="163" text-anchor="middle" font-weight="700">NFS 저장소</text><text class="s" x="120" y="184" text-anchor="middle">CloudStack 저장소</text>
+      <rect x="500" y="30" width="200" height="175" rx="10"/><text x="600" y="60" text-anchor="middle" font-weight="700">나머지 서버</text><text class="s" x="600" y="84" text-anchor="middle">약 8대 중 나머지</text>
+      <rect x="290" y="45" width="140" height="50" rx="8"/><text x="360" y="68" text-anchor="middle" font-weight="700">cloudbr0</text><text class="s" x="360" y="86" text-anchor="middle">관리망</text>
+      <rect x="290" y="140" width="140" height="50" rx="8"/><text x="360" y="163" text-anchor="middle" font-weight="700">cloudbr1</text><text class="s" x="360" y="181" text-anchor="middle">바깥망</text>
+      <path d="M220 70 H286" marker-end="url(#a)"/><path d="M430 70 H496" marker-end="url(#a)"/><path d="M430 165 H496" marker-end="url(#a)"/><path d="M120 110 V131" marker-end="url(#a)"/>
+    </svg>
+    <figcaption>NIC마다 리눅스 브리지를 두 개(관리망·바깥망) 만들어 CloudStack이 쓰게 했습니다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Contributions</h2>
+  <ul>
+    <li>학교 서버실에서 서버 약 8대에 USB로 Ubuntu 24.04를 설치</li>
+    <li>내 담당 서버에 CloudStack Management Server 설치, NFS 저장소 연동</li>
+    <li>NIC마다 리눅스 브리지 2개(관리망 <code>cloudbr0</code>, 바깥망 <code>cloudbr1</code>), 게이트웨이와 DNS 설정</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Troubleshooting</h2>
+  <div class="ts"><h3>브리지를 설정했는데 VM이 뜨지 않음</h3><dl>
+    <dt class="p">문제</dt><dd>브리지는 만들었지만 CloudStack과 연동되지 않아 VM이 뜨지 않았습니다.</dd>
+    <dt class="f">해결</dt><dd>설정을 고쳐 연동했지만, 정확히 어떤 값을 바꿨는지는 기록하지 못했습니다 (아래 「배운 것」).</dd>
+    <dt class="r">결과</dt><dd>VM 생성까지 동작했습니다.</dd>
+  </dl></div>
+  <div class="ts"><h3>구성 요소 하나가 계속 동작하지 않음</h3><dl>
+    <dt class="p">문제</dt><dd>설치는 끝났는데 구성 요소 하나가 계속 동작하지 않았습니다.</dd>
+    <dt class="c">원인</dt><dd>그 구성 요소만 다른 버전으로 설치되어 있었습니다.</dd>
+    <dt class="f">해결</dt><dd>버전을 맞춰 다시 설치했습니다.</dd>
+    <dt class="r">결과</dt><dd>대시보드까지 정상 동작했습니다.</dd>
+  </dl></div>
+</section>
+
+<section>
+  <h2>배운 것</h2>
+  <p>그때는 정확한 설정값과 원인을 기록하지 않아서, 지금은 브리지 문제의 원인을 자세히 설명하기 어렵습니다. 그 뒤로는 프로젝트를 할 때 일지와 결정 기록을 남깁니다.</p>
+</section>
+
+<div class="pn"><a href="rehearsal.html">← 리허설</a><a href="../#projects">프로젝트 목록 →</a></div>
+</main>
+<footer>김도현 · <a href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a> · <a href="https://github.com/egoist-dev03">GitHub</a></footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>
