@@ -33,6 +33,7 @@ td.d{white-space:nowrap;color:var(--muted);width:150px}
 .tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.card[hidden]{display:none}
 .card .when{font-size:13px;color:var(--muted)}
 .card h3{margin:4px 0 2px;font-size:19px}
 .card .sub{color:var(--muted);font-size:14px;margin:0 0 10px}

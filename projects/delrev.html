@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DelRev | 김도현</title>
+<meta name="description" content="DelRev: 가정용 로봇으로 위장해 잠입하는 Unity 3D 잠입 게임. 4인 팀에서 저장소를 만들고 운영, 가정주택 방해자 AI(NavMesh·FSM), 여러 칸 세이브·로드 담당.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="../">김도현</a>
+  <a class="l" href="../#projects">Projects</a>
+  <a class="l" href="../resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+
+<main id="main" class="d">
+<div class="crumb"><a href="../#projects">Projects</a> / Game</div>
+<header class="ph">
+  <h1>DelRev</h1>
+  <p class="sub">가정용 도우미 로봇으로 위장해 집·유치원·공장에 잠입하는 3D 잠입 게임</p>
+  <dl class="meta">
+    <dt>기간</dt><dd>2025.04 ~ 2025.07 참여 (프로젝트 전체는 2025.04 ~ 2026.01) · 단국대학교 캡스톤디자인</dd>
+    <dt>팀 · 역할</dt><dd>4인 팀 중 <b>Client Dev</b> · 저장소 운영, 가정주택 방해자 AI, 세이브·로드</dd>
+    <dt>링크</dt><dd><a href="https://github.com/egoist-dev03/DelRev">GitHub ↗</a> · <a href="https://youtu.be/M8obEdlshRk">게임 플레이 영상 ↗</a></dd>
+    <dt>Stack</dt><dd><span class="tag">Unity 2022.3</span><span class="tag">C#</span><span class="tag">NavMesh</span><span class="tag">FSM</span><span class="tag">Git LFS</span></dd>
+  </dl>
+</header>
+
+<figure>
+  <img src="../assets/img/delrev-house.jpg" alt="DelRev 가정주택 스테이지: 침실 바닥에 고양이 방해자가 서 있다" width="1100" height="534" loading="lazy">
+  <figcaption>가정주택 스테이지. 이 맵의 방해자(엄마, 개, 고양이 2종, 반려동물 카메라)를 처음 만들었습니다. 사진은 팀 저장소의 화면입니다.</figcaption>
+</figure>
+
+<section>
+  <h2>Impact</h2>
+  <div class="impact">
+    <div><b>31커밋</b><span>2025.04.02 ~ 2025.07.28, 저장소 첫 커밋부터</span></div>
+    <div><b>방해자 5종</b><span>가정주택 맵: 엄마, 개, 반려동물 카메라, 고양이 2종</span></div>
+    <div><b>세이브 10칸</b><span>파일 하나였던 저장을 칸마다 따로</span></div>
+    <div><b>유치원 8개 파일</b><span>방해자 초안. 팀원이 이어서 완성</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Background</h2>
+  <p>플레이어는 가정용 도우미 로봇으로 위장한 스파이 로봇입니다. 맵에 잠입해 아이템을 모으고, 들키지 않게 위험게이지를 관리하며 방해자에게서 도망칩니다. 단국대학교 캡스톤디자인 과제로 4명이 시작했습니다.</p>
+  <p>저는 2025년 4월부터 7월까지 참여했습니다. 저장소를 처음 만든 사람(원래 저장소 주인)이고, 7월 이후에는 나머지 3명이 이어받아 마무리했습니다. 프로젝트는 그 뒤 캡스톤 대회에서 장려상 2개를 받았습니다. 제가 빠진 뒤라 저는 수상자 명단에 없습니다.</p>
+  <p class="note">원래 저장소는 제 이전 GitHub 계정을 지우면서 사라졌고, 팀원(이종하)의 포크를 다시 포크해 기록을 되살렸습니다. 아래 코드 링크는 제가 커밋한 시점으로 고정했습니다. 그 뒤 팀원이 고친 부분은 제 작업으로 적지 않았습니다.</p>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <figure>
+    <svg class="dg" viewBox="0 0 720 240" role="img" aria-label="가정주택 방해자 구조: 반려동물 카메라가 플레이어를 보면 개를 부르고, 위험게이지가 차면 엄마가 경계 상태로 바뀐다">
+      <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ar" d="M0 0 L8 4 L0 8z"/></marker></defs>
+      <rect x="15" y="90" width="140" height="62" rx="10"/><text x="85" y="117" text-anchor="middle" font-weight="700">플레이어</text><text class="s" x="85" y="137" text-anchor="middle">위치 · 시선</text>
+      <rect class="me" x="250" y="15" width="190" height="62" rx="10"/><text x="345" y="41" text-anchor="middle" font-weight="700">반려동물 카메라</text><text class="s" x="345" y="61" text-anchor="middle">15초에 한 바퀴 · 120° · 5m</text>
+      <rect class="me" x="530" y="15" width="175" height="62" rx="10"/><text x="617" y="41" text-anchor="middle" font-weight="700">개 (Dog)</text><text class="s" x="617" y="61" text-anchor="middle">Patrol·Chase·Return·Called</text>
+      <rect x="250" y="165" width="190" height="62" rx="10"/><text x="345" y="191" text-anchor="middle" font-weight="700">위험게이지</text><text class="s" x="345" y="211" text-anchor="middle">100%면 신호</text>
+      <rect class="me" x="530" y="165" width="175" height="62" rx="10"/><text x="617" y="191" text-anchor="middle" font-weight="700">엄마 (Mom)</text><text class="s" x="617" y="211" text-anchor="middle">None·Patrol·Chase·Return·Alert</text>
+      <rect class="me" x="250" y="90" width="190" height="62" rx="10"/><text x="345" y="117" text-anchor="middle" font-weight="700">고양이 2종</text><text class="s" x="345" y="137" text-anchor="middle">쳐다보거나 가까우면 공격</text>
+      <path d="M155 105 L246 55" marker-end="url(#a)"/><path d="M155 121 H246" marker-end="url(#a)"/><path d="M155 137 L246 190" marker-end="url(#a)"/>
+      <path d="M440 46 H526" marker-end="url(#a)"/><text class="s" x="452" y="38">보면 부름</text>
+      <path d="M440 196 H526" marker-end="url(#a)"/><text class="s" x="452" y="188">Alert</text>
+    </svg>
+    <figcaption>보는 것(카메라)과 쫓는 것(개)을 나눴습니다. 카메라를 피하면 개도 오지 않습니다. 진한 상자가 제가 처음 만든 스크립트입니다.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Contributions</h2>
+  <h3>1. 저장소 만들기와 운영</h3>
+  <p>저장소를 만들고(2025-04-02 첫 커밋) Unity용 <code>.gitignore</code>를 넣었습니다. 큰 파일을 Git LFS로 올리도록 <code>.gitattributes</code>를 추가했습니다. 브랜치와 머지 관리, <code>3.Monster</code> 폴더를 스테이지별로 나누는 일도 했습니다.</p>
+
+  <h3>2. 가정주택 방해자 AI</h3>
+  <ul>
+    <li><b>엄마</b>: NavMesh로 순찰하다 앞에 막힌 것이 없을 때(Raycast)만 플레이어를 발견하고 쫓습니다. 놓치면 순찰하던 자리로 돌아갑니다(Return). 앞에 문이 있으면 열고 지나가고, 처음 등장할 때는 대사가 끝날 때까지 움직이지 않습니다(None). 위험게이지가 100%가 되면 Alert로 바뀌어 빨라집니다.</li>
+    <li><b>반려동물 카메라 → 개</b>: 카메라는 15초에 한 바퀴 돌며 시야각 120°, 거리 5m 안에 벽 없이 보이는 플레이어를 찾습니다. 찾으면 경고음을 내고 개를 카메라 위치로 부릅니다(Called). 한 번 울린 뒤에는 시야에서 벗어날 때까지 다시 울리지 않게 했습니다.</li>
+    <li><b>고양이 2종</b>: 플레이어가 고양이를 쳐다보거나 아주 가까이 가면 공격 상태(Aggressive)로 바뀝니다. 파란 눈 고양이는 범위를 벗어나면 돌아가고(Return), 붉은 눈 고양이는 돌아가지 않습니다.</li>
+  </ul>
+
+  <h3>3. 여러 칸 세이브·로드</h3>
+  <p>저장이 한 칸이던 것을 최대 10칸으로 늘렸습니다. 칸마다 새 게임 시작(기존 저장 삭제)과 불러오기를 나눴습니다. 저장 파일을 <code>save.json</code> 하나에서 칸마다 <code>save_slot_N.json</code>으로 나눴습니다. 칸을 고르는 화면용 <code>SaveLoadUI</code> 파일은 만들어만 두고 채우지 못했습니다.</p>
+
+  <h3>4. 유치원 방해자 초안</h3>
+  <p>빠지기 직전에 유치원 방해자 8개 파일(선생님, 원장, 곰인형, 수학 문제를 내는 아이, CCTV)의 첫 코드를 올렸습니다. 커밋 메시지에도 "이후 테스트 예정"이라고 적었고, 그 뒤는 팀원이 이어서 완성했습니다. <code>TeacherManager</code>는 지금도 제가 쓴 그대로입니다.</p>
+</section>
+
+<section>
+  <h2>핵심 코드</h2>
+  <p class="note">제가 커밋한 시점으로 고정한 링크입니다.</p>
+  <table>
+    <thead><tr><th>무엇</th><th>코드</th></tr></thead>
+    <tbody>
+<tr><td>엄마: 상태 5개(None·Patrol·Chase·Return·Alert)</td><td><a href="https://github.com/egoist-dev03/DelRev/blob/0d133ff690ffb4d5b5604032e63007771ebc9d45/DelRev/Assets/1.Script/3.Monster/Mom.cs#L84-L174"><code>Mom.cs#L84-L174</code> ↗</a></td></tr>
+<tr><td>엄마: 위험게이지 100%면 Alert</td><td><a href="https://github.com/egoist-dev03/DelRev/blob/0d133ff690ffb4d5b5604032e63007771ebc9d45/DelRev/Assets/1.Script/3.Monster/Mom.cs#L176-L181"><code>Mom.cs#L176-L181</code> ↗</a></td></tr>
+<tr><td>엄마: 앞에 문이 있으면 열고 지나가기</td><td><a href="https://github.com/egoist-dev03/DelRev/blob/0d133ff690ffb4d5b5604032e63007771ebc9d45/DelRev/Assets/1.Script/3.Monster/Mom.cs#L207-L221"><code>Mom.cs#L207-L221</code> ↗</a></td></tr>
+<tr><td>카메라: 시야각·거리·벽(Raycast) 확인</td><td><a href="https://github.com/egoist-dev03/DelRev/blob/9f58f2caee511be554d0cbcbdb74442576905d34/DelRev/Assets/1.Script/3.Monster/PetCCTV.cs#L44-L71"><code>PetCCTV.cs#L44-L71</code> ↗</a></td></tr>
+<tr><td>개: 카메라가 부르면 그 자리로(Called)</td><td><a href="https://github.com/egoist-dev03/DelRev/blob/0d133ff690ffb4d5b5604032e63007771ebc9d45/DelRev/Assets/1.Script/3.Monster/Dog.cs#L162-L172"><code>Dog.cs#L162-L172</code> ↗</a></td></tr>
+<tr><td>고양이: 쳐다보거나 가까우면 공격</td><td><a href="https://github.com/egoist-dev03/DelRev/blob/266ed9ff2dbbd74234c2b19c48d73c7d23cdeac0/DelRev/Assets/1.Script/3.Monster/BlueEyeCat.cs#L140-L148"><code>BlueEyeCat.cs#L140-L148</code> ↗</a></td></tr>
+<tr><td>세이브 10칸: 새 게임·불러오기</td><td><a href="https://github.com/egoist-dev03/DelRev/blob/4898993f1e14e017e3879d3fa869c709c9321073/DelRev/Assets/1.Script/StartGame/StartMenu.cs#L11-L40"><code>StartMenu.cs#L11-L40</code> ↗</a></td></tr>
+<tr><td>큰 파일 LFS 설정</td><td><a href="https://github.com/egoist-dev03/DelRev/commit/e4f8fc6c8ef720e7a2ebb0234cdd2435154ccbe4"><code>e4f8fc6</code> ↗</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Design Decisions</h2>
+  <div class="ts"><h3>보는 것과 쫓는 것을 나눈다</h3><dl>
+    <dt class="c">고민</dt><dd>카메라가 플레이어를 보자마자 개가 나타나 쫓으면, 플레이어는 왜 들켰는지 모릅니다.</dd>
+    <dt class="f">결정</dt><dd>카메라는 찾기와 경고음만, 쫓기는 개가 합니다. 카메라는 개를 자기 자리로 부를 뿐입니다.</dd>
+    <dt class="r">결과</dt><dd>경고음을 듣고 도망칠 시간이 생기고, 카메라를 피하면 개도 오지 않습니다. 팀은 이 구조를 공장·연구소 맵에도 같은 모양으로 넣었습니다.</dd>
+  </dl></div>
+  <div class="ts"><h3>벽 너머로는 보지 못하게</h3><dl>
+    <dt class="c">고민</dt><dd>거리와 각도만 보면 벽 뒤에 숨은 플레이어도 발견됩니다.</dd>
+    <dt class="f">결정</dt><dd>거리·각도 조건을 통과해도, 눈높이에서 플레이어 쪽으로 Raycast를 쏴서 다른 물체에 먼저 닿으면 못 본 것으로 했습니다.</dd>
+    <dt class="r">결과</dt><dd>벽이나 가구에 가린 플레이어는 발견하지 않습니다.</dd>
+  </dl></div>
+</section>
+
+<section>
+  <h2>아직 안 된 것 · 배운 것</h2>
+  <ul>
+    <li>초반에 Unity 임시 폴더(<code>Temp/</code>)와 패키지 캐시가 커밋에 섞여 들어갔습니다. 지금이라면 첫 커밋 전에 <code>.gitignore</code>부터 넣겠습니다.</li>
+    <li>방해자마다 비슷한 순찰·추격 코드가 따로 있습니다. 상태가 서로 달라서 공통 부모를 두지 않았는데, 순찰 같은 같은 부분은 묶을 수 있었습니다.</li>
+    <li>유치원 방해자는 시험해 보지 못하고 넘겼습니다.</li>
+  </ul>
+</section>
+
+<div class="pn"><a href="private-cloud.html">← 사설 클라우드 구축</a><a href="../#projects">프로젝트 목록 →</a></div>
+</main>
+<footer>김도현 · <a href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a> · <a href="https://github.com/egoist-dev03">GitHub</a></footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>
