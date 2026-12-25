@@ -72,8 +72,8 @@
   <table>
     <thead><tr><th>기간</th><th>소속 · 역할</th><th>한 일</th></tr></thead>
     <tbody>
-      <tr><td class="d">2025 여름 (2개월)</td><td>단국대 DKU expert</td><td>서버 8대에 사설 클라우드 구축. Ubuntu 24.04에 CloudStack Management Server, NFS 저장소, 네트워크 브리지 설정. VM 생성과 대시보드까지 동작</td></tr>
-      <tr><td class="d">2023.09 ~ 2024.12</td><td>컴퓨터 비전 연구실 (김대원 교수) · 학부연구생</td><td>컴퓨터 비전 공부, C 언어</td></tr>
+      <tr><td class="d">2025 여름 (2개월)</td><td>단국대 DKU expert</td><td>서버 8대에 사설 클라우드 구축. Ubuntu 24.04에 CloudStack Management Server, NFS 저장소, 네트워크 브리지 설정. CloudStack·OpenStack을 나눠 구축할 때 CloudStack 관리 노드 담당. VM 생성과 대시보드까지 동작</td></tr>
+      <tr><td class="d">2023.09 ~ 2024.12</td><td>컴퓨터 비전 연구실 (김대원 교수) · 학부연구생</td><td>영상처리 공부와 발표 10회 (2023.11 ~ 2024.04): 샘플링·양자화, 산술·논리 연산, 에지 검출, 기하학적 변환, 형태학 처리, 필터링, 영상 변환, 프레임 처리. C 언어</td></tr>
     </tbody>
   </table>
 </section>
@@ -103,6 +103,7 @@
     <button type="button" data-f="backend" aria-pressed="false">Backend</button>
     <button type="button" data-f="infra" aria-pressed="false">Infra &amp; Ops</button>
     <button type="button" data-f="ai" aria-pressed="false">AI</button>
+    <button type="button" data-f="data" aria-pressed="false">Data</button>
     <button type="button" data-f="game" aria-pressed="false">Game</button>
   </div>
   <div class="cards">
@@ -147,6 +148,20 @@
       </ul>
       <p style="margin:0 0 10px"><a class="more" href="projects/rehearsal.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">Node.js</span><span class="tag">SSE</span><span class="tag">Agent SDK</span><a class="go" href="https://github.com/egoist-dev03/rehearsal">GitHub ↗</a></div>
+    </article>
+
+    <article class="card" data-c="data">
+      <div class="when">2026.11 · 1인 팀 · NASA Space Apps 삿포로 특별상</div>
+      <h3><a href="projects/snow-quality.html">내 동네 눈 품질 카르테</a></h3>
+      <p class="sub">홋카이도의 가벼운 눈이 무거운 눈으로 바뀌는지 35년치 NASA·JAXA·기상청 데이터로 확인하는 웹앱</p>
+      <ul>
+        <li><b>질문</b>: 눈의 양이 아니라 질. 기온으로 가벼운 눈·무거운 눈의 날을 나누고, 강설 ÷ 위성 강수로 눈의 무게를 잼</li>
+        <li><b>결과</b>: 무거운 눈의 날 기상청 10곳 모두 증가, NASA 43칸 중 15칸 유의하게 증가·감소 0</li>
+        <li><b>검증</b>: Mann-Kendall·Sen, FDR, 셔플 500번, 기준 온도 4가지로 다시 계산</li>
+        <li><b>AI 사용</b>: 주제·기능·데이터는 제가 정하고, 코드 대부분은 AI(Claude)가 작성</li>
+      </ul>
+      <p style="margin:0 0 10px"><a class="more" href="projects/snow-quality.html">자세히 보기 →</a></p>
+      <div class="foot"><span class="tag">Python</span><span class="tag">통계 검정</span><span class="tag">GitHub Pages</span><a class="go" href="https://github.com/egoist-dev03/snow-trend-detective">GitHub ↗</a></div>
     </article>
 
     <article class="card" data-c="infra">
