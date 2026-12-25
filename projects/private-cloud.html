@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사설 클라우드 구축 | 김도현</title>
-<meta name="description" content="단국대 DKU expert: 학교 서버실 서버 약 8대에 Apache CloudStack 사설 클라우드 구축. Management Server, NFS, 리눅스 브리지.">
+<meta name="description" content="단국대 DKU SWExpert: 학교 서버실 서버 약 8대에 Apache CloudStack 사설 클라우드 구축. Management Server, NFS, 리눅스 브리지.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
@@ -24,8 +24,8 @@
   <h1>사설 클라우드 구축</h1>
   <p class="sub">학교 서버실의 서버에 Apache CloudStack을 설치해 VM을 만드는 사설 클라우드를 세움</p>
   <dl class="meta">
-    <dt>기간</dt><dd>2025 여름 (2개월) · 단국대학교 DKU expert</dd>
-    <dt>팀 · 역할</dt><dd>교수 1명, 학부연구생 4명, expert 약 6명 중 <b>expert</b> · 내 담당 서버의 Management Server와 저장소 연동</dd>
+    <dt>기간</dt><dd>2025 여름 (2개월) · 단국대학교 DKU SWExpert</dd>
+    <dt>팀 · 역할</dt><dd>교수 1명, 학부연구생 4명, SWExpert 약 6명 중 <b>SWExpert</b> · 내 담당 서버의 Management Server와 저장소 연동</dd>
     <dt>Stack</dt><dd><span class="tag">Ubuntu 24.04</span><span class="tag">Apache CloudStack</span><span class="tag">NFS</span><span class="tag">Linux bridge</span></dd>
   </dl>
 </header>
@@ -59,7 +59,7 @@
   <ul>
     <li>보안랩 서버실 Rack 4 재구축(2025-07) 작업에 참여. 랙의 노드 8대(관리 노드 3대, Compute 노드 4대, 게이트웨이 1대)를 초기화하고 USB로 Ubuntu 24.04를 설치</li>
     <li>설치 전에 BIOS·RAID를 설정. OS 디스크는 RAID 1(미러링), 데이터 디스크는 노드에 따라 RAID 5 또는 RAID 1</li>
-    <li>같은 랙에 CloudStack과 OpenStack을 나눠 구축. 학부연구생은 OpenStack, SW Expert 2명은 CloudStack을 맡았고, 저는 CloudStack 관리 노드, 팀원은 Compute 노드 2대 담당</li>
+    <li>같은 랙에 CloudStack과 OpenStack을 나눠 구축. 학부연구생은 OpenStack, SWExpert 2명은 CloudStack을 맡았고, 저는 CloudStack 관리 노드, 팀원은 Compute 노드 2대 담당</li>
     <li>내 담당 서버에 CloudStack Management Server 설치, NFS 저장소 연동</li>
     <li>NIC마다 리눅스 브리지 2개(관리망 <code>cloudbr0</code>, 바깥망 <code>cloudbr1</code>), 게이트웨이와 DNS 설정. 서버는 DHCP 대신 고정 주소를 썼습니다 (DHCP로 주소가 바뀌면 프록시가 뒤쪽 서버를 못 찾는 문제가 생기기 때문)</li>
     <li>작업 규칙: 전날까지 할 작업을 문서로 정리해 감독관에게 보내고, 가상환경에서 먼저 확인한 뒤 진행. <code>sudo</code>·패키지 설치는 감독관 허가 후</li>
