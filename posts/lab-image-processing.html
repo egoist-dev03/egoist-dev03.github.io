@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구실에서 영상처리 알고리즘을 하나씩 짜서 발표한 기록 | 김도현</title>
+<meta name="description" content="학부연구생 때 영상처리 알고리즘을 C++(MFC)로 직접 넣어 보고 10번 발표한 기록">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav><div class="in">
+  <a class="brand" href="../">김도현</a>
+  <a class="l" href="../#projects">Projects</a>
+  <a class="l" href="../#writing">Writing</a>
+  <a class="l" href="../resume.html">Resume</a>
+  <button id="theme" type="button" aria-label="화면 밝기 바꾸기">Dark</button>
+</div></nav>
+<main id="main" class="d post">
+<div class="crumb"><a href="../#writing">Writing</a> / 2023.11 ~ 2024.04</div>
+<header class="ph"><h1>연구실에서 영상처리 알고리즘을 하나씩 짜서 발표한 기록</h1>
+<p class="sub">단국대 컴퓨터 비전 연구실 (김대원 교수) · 학부연구생 · C++ (MFC)</p></header>
+
+<h2>무엇을 했나</h2>
+<p>2023년 9월부터 학부연구생으로 있으면서 영상처리 교재를 장 순서대로 공부했습니다. 한 장을 공부하면 그 장의 알고리즘을 MFC 프로젝트에 직접 넣어 돌려 보고, 코드와 결과 화면을 연구실에서 발표했습니다. 2023년 11월부터 2024년 4월까지 10번 발표했습니다.</p>
+<p>모든 발표는 같은 틀로 했습니다. 문서 클래스의 <code>OnOpenDocument</code>에서 영상을 읽고 처리하고, <code>OnDraw</code>에서 원본과 결과를 나란히 그립니다. 발표마다 "변수 추가 → 처리 코드 → 결과" 순서로 설명했습니다.</p>
+
+<h2>발표 10회</h2>
+<table>
+<tr><th>날짜</th><th>주제</th><th>다룬 것</th></tr>
+<tr><td>2023.11.13</td><td>다운·업 샘플링</td><td>영상 크기를 줄이고 늘리기</td></tr>
+<tr><td>2023.11</td><td>양자화</td><td>밝기 단계 수 줄이기 (2², 2⁴단계 비교)</td></tr>
+<tr><td>2024.01.24</td><td>산술 연산</td><td>덧셈, 뺄셈, 곱셈, 나눗셈</td></tr>
+<tr><td>2024.01.30</td><td>논리 연산 · 화소 점 처리</td><td>AND, OR, XOR, 반전, 감마 보정, 이진화, 범위 강조</td></tr>
+<tr><td>2024.02.28</td><td>화소 영역 처리 · 에지 검출</td><td>엠보싱, 블러링, 가우시안, 샤프닝, 고주파 샤프닝, 이동과 차분, 유사 연산자, 라플라시안</td></tr>
+<tr><td>2024.03.06</td><td>기하학적 변환 (크기)</td><td>최근접 이웃·양선형 보간 확대, 중간값·평균 서브 샘플링</td></tr>
+<tr><td>2024.03.11</td><td>이동·대칭·회전 · 형태학 처리</td><td>이동, 좌우·상하 대칭, 회전, 이진·그레이 침식과 팽창</td></tr>
+<tr><td>2024.03.13</td><td>필터링</td><td>저주파·고주파 통과, 평균·중간값·최대·최소 필터</td></tr>
+<tr><td>2024.03.22</td><td>영상 변환</td><td>1차원·2차원 고속 푸리에 변환(FFT)과 역변환, 주파수 영역 저주파·고주파 필터링</td></tr>
+<tr><td>2024.04.01</td><td>프레임 처리</td><td>두 영상 사이의 덧셈, 뺄셈, 곱셈, 나눗셈, AND, OR</td></tr>
+</table>
+
+<h2>여러 번 쓴 함수</h2>
+<p>발표가 쌓이면서 같은 코드를 매번 다시 쓰지 않으려고 공통 함수를 두었습니다.</p>
+<ul>
+<li><b>Image2DMem</b>: 1차원 배열로 읽은 영상을 2차원 배열로 바꿉니다. 마스크 처리처럼 주변 화소를 보는 코드가 간단해집니다.</li>
+<li><b>OnMaskProcess</b>: 3×3 마스크를 영상 전체에 적용합니다. 엠보싱, 블러링, 샤프닝, 라플라시안은 마스크 값만 바꿔서 이 함수 하나로 처리했습니다.</li>
+<li><b>OnScale</b>: 계산 결과를 0~255로 정규화합니다.</li>
+<li><b>FFT용</b>: 입력 순서를 바꾸는 <code>OnShuffle</code>, 비트 순서를 뒤집는 <code>OnReverseBitOrder</code>, 나비 연산 <code>OnButterfly</code>.</li>
+</ul>
+
+<h2>남은 것</h2>
+<ul>
+<li>발표 자료 10개(PPT·PDF)가 남아 있습니다. 결과 화면에 교재 예제 영상이 들어 있어서 여기에는 싣지 않았습니다.</li>
+<li>코드는 교재 예제 구조를 따랐습니다. 이 공부는 영상을 화소 배열로 다루는 데 익숙해지는 것이 목적이었습니다.</li>
+</ul>
+<div class="pn"><a href="concurrency-likes.html">← 이전 글</a><a href="../#writing">글 목록 →</a></div>
+
+</main>
+<footer>김도현 · <a href="mailto:vmflstm0310@gmail.com">vmflstm0310@gmail.com</a> · <a href="https://github.com/egoist-dev03">GitHub</a></footer>
+<script src="../assets/theme.js"></script>
+</body>
+</html>

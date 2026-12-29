@@ -73,7 +73,7 @@
     <thead><tr><th>기간</th><th>소속 · 역할</th><th>한 일</th></tr></thead>
     <tbody>
       <tr><td class="d">2025 여름 (2개월)</td><td>단국대 DKU SWExpert</td><td>서버 8대에 사설 클라우드 구축. Ubuntu 24.04에 CloudStack Management Server, NFS 저장소, 네트워크 브리지 설정. CloudStack·OpenStack을 나눠 구축할 때 CloudStack 관리 노드 담당. VM 생성과 대시보드까지 동작</td></tr>
-      <tr><td class="d">2023.09 ~ 2024.12</td><td>컴퓨터 비전 연구실 (김대원 교수) · 학부연구생</td><td>영상처리 공부와 발표 10회 (2023.11 ~ 2024.04): 샘플링·양자화, 산술·논리 연산, 에지 검출, 기하학적 변환, 형태학 처리, 필터링, 영상 변환, 프레임 처리. C 언어</td></tr>
+      <tr><td class="d">2023.09 ~ 2024.12</td><td>컴퓨터 비전 연구실 (김대원 교수) · 학부연구생</td><td>영상처리 공부와 발표 10회 (2023.11 ~ 2024.04): 샘플링·양자화, 산술·논리 연산, 에지 검출, 기하학적 변환, 형태학 처리, 필터링, 영상 변환, 프레임 처리. C++ (MFC). <a href="posts/lab-image-processing.html">기록</a></td></tr>
     </tbody>
   </table>
 </section>
@@ -122,7 +122,18 @@
       <p style="margin:0 0 10px"><a class="more" href="projects/concert-guide.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Vercel</span><a class="go" href="https://github.com/egoist-dev03/concert-guide-ai">GitHub ↗</a></div>
     </article>
-
+    <article class="card" data-c="backend infra">
+      <div class="when">2026.09 · 1인 · 백엔드·배포</div>
+      <h3>CFS · 개인 클라우드 드라이브</h3>
+      <p class="sub">Spring Boot로 만든 회원별 파일 드라이브. 로컬 Docker부터 AWS까지 단계별로 배포</p>
+      <ul>
+        <li><b>저장 구조</b>: 파일 내용은 S3(<code>users/{userId}/files/{uuid}</code>), 이름·폴더·소유자·휴지통 상태는 PostgreSQL</li>
+        <li><b>권한</b>: 모든 API에 JWT, 남의 파일·폴더는 404. 폴더 이동은 순환을 막음, 사용자별 용량 1GB</li>
+        <li><b>배포 단계</b>: Docker Compose(Nginx) → kind 쿠버네티스 → Terraform으로 ECS Fargate·RDS·S3, GitHub Actions로 테스트·이미지 빌드</li>
+        <li>커밋 22개. 화면(React)과 문서 정리는 AI와 함께 함. 2027년 1월부터 내 서버로 옮기고 백업을 붙일 예정</li>
+      </ul>
+      <div class="foot"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">S3</span><span class="tag">Terraform</span><a class="go" href="https://github.com/hitori839/Cloud-File-Service">GitHub ↗</a></div>
+    </article>
     <article class="card" data-c="backend infra ai">
       <div class="when">2026.11 ~ 12 · 2인 팀 · 백엔드·워커·기획</div>
       <h3><a href="projects/movia.html">MOVIA</a></h3>
@@ -135,21 +146,18 @@
       <p style="margin:0 0 10px"><a class="more" href="projects/movia.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">NestJS</span><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Render</span><a class="go" href="https://github.com/OutSpire-DEV/movia-server">GitHub ↗</a></div>
     </article>
-
-    <article class="card" data-c="ai backend">
-      <div class="when">2026.10 · 1인</div>
-      <h3><a href="projects/rehearsal.html">리허설</a></h3>
-      <p class="sub">지난 연습을 기억하는 AI 면접 코치 (SNU x Croche AI 앱 해커톤 본선)</p>
+    <article class="card" data-c="infra">
+      <div class="when">2025 여름 · 2개월 · DKU SWExpert</div>
+      <h3><a href="projects/private-cloud.html">사설 클라우드 구축</a></h3>
+      <p class="sub">학교 서버실에서 Apache CloudStack으로 사설 클라우드 설치</p>
       <ul>
-        <li><b>경험 장부</b>: 회차가 바뀌어도 내가 말한 경험과 숫자를 남기고, 다음 회차에 근거로 질문</li>
-        <li><b>말 바꿈 확인</b>: 같은 경험의 숫자가 다르면 나란히 보여 줌. 시험 대화 12개에서 6건 중 5건 감지, 잘못 짚은 경우 0건</li>
-        <li><b>AI에게는 판단만</b>: 숫자 비교·저장은 앱이, 지우기 도구는 주지 않음</li>
-        <li>비용: 연습 한 회차 1~4원</li>
+        <li>서버 8대, Ubuntu 24.04에 CloudStack Management Server와 NFS 저장소</li>
+        <li>네트워크 브리지 2개(관리망·바깥망) 설정</li>
+        <li><b>막힌 것</b>: 브리지가 연동되지 않아 VM이 뜨지 않음, 구성 요소 하나의 버전이 맞지 않음 → 고쳐서 VM 생성과 대시보드까지 동작</li>
       </ul>
-      <p style="margin:0 0 10px"><a class="more" href="projects/rehearsal.html">자세히 보기 →</a></p>
-      <div class="foot"><span class="tag">Node.js</span><span class="tag">SSE</span><span class="tag">Agent SDK</span><a class="go" href="https://github.com/egoist-dev03/rehearsal">GitHub ↗</a></div>
+      <p style="margin:0 0 10px"><a class="more" href="projects/private-cloud.html">자세히 보기 →</a></p>
+      <div class="foot"><span class="tag">Linux</span><span class="tag">CloudStack</span><span class="tag">NFS</span></div>
     </article>
-
     <article class="card" data-c="data">
       <div class="when">2026.11 · 1인 팀 · NASA Space Apps 삿포로 특별상</div>
       <h3><a href="projects/snow-quality.html">내 동네 눈 품질 카르테</a></h3>
@@ -163,20 +171,19 @@
       <p style="margin:0 0 10px"><a class="more" href="projects/snow-quality.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">Python</span><span class="tag">통계 검정</span><span class="tag">GitHub Pages</span><a class="go" href="https://github.com/egoist-dev03/snow-trend-detective">GitHub ↗</a></div>
     </article>
-
-    <article class="card" data-c="infra">
-      <div class="when">2025 여름 · 2개월 · DKU SWExpert</div>
-      <h3><a href="projects/private-cloud.html">사설 클라우드 구축</a></h3>
-      <p class="sub">학교 서버실에서 Apache CloudStack으로 사설 클라우드 설치</p>
+    <article class="card" data-c="ai backend">
+      <div class="when">2026.10 · 1인</div>
+      <h3><a href="projects/rehearsal.html">리허설</a></h3>
+      <p class="sub">지난 연습을 기억하는 AI 면접 코치 (SNU x Croche AI 앱 해커톤 본선)</p>
       <ul>
-        <li>서버 8대, Ubuntu 24.04에 CloudStack Management Server와 NFS 저장소</li>
-        <li>네트워크 브리지 2개(관리망·바깥망) 설정</li>
-        <li><b>막힌 것</b>: 브리지가 연동되지 않아 VM이 뜨지 않음, 구성 요소 하나의 버전이 맞지 않음 → 고쳐서 VM 생성과 대시보드까지 동작</li>
+        <li><b>경험 장부</b>: 회차가 바뀌어도 내가 말한 경험과 숫자를 남기고, 다음 회차에 근거로 질문</li>
+        <li><b>말 바꿈 확인</b>: 같은 경험의 숫자가 다르면 나란히 보여 줌. 시험 대화 12개에서 6건 중 5건 감지, 잘못 짚은 경우 0건</li>
+        <li><b>AI에게는 판단만</b>: 숫자 비교·저장은 앱이, 지우기 도구는 주지 않음</li>
+        <li>비용: 연습 한 회차 1~4원</li>
       </ul>
-      <p style="margin:0 0 10px"><a class="more" href="projects/private-cloud.html">자세히 보기 →</a></p>
-      <div class="foot"><span class="tag">Linux</span><span class="tag">CloudStack</span><span class="tag">NFS</span></div>
+      <p style="margin:0 0 10px"><a class="more" href="projects/rehearsal.html">자세히 보기 →</a></p>
+      <div class="foot"><span class="tag">Node.js</span><span class="tag">SSE</span><span class="tag">Agent SDK</span><a class="go" href="https://github.com/egoist-dev03/rehearsal">GitHub ↗</a></div>
     </article>
-
     <article class="card" data-c="game">
       <div class="when">2025.04 ~ 07 · 4인 팀 · Client Dev</div>
       <h3><a href="projects/delrev.html">DelRev</a></h3>
@@ -189,19 +196,6 @@
       <p style="margin:0 0 10px"><a class="more" href="projects/delrev.html">자세히 보기 →</a></p>
       <div class="foot"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">NavMesh</span><a class="go" href="https://github.com/egoist-dev03/DelRev">GitHub ↗</a></div>
     </article>
-
-    <article class="card" data-c="backend">
-      <div class="when">2025.03 · 4인 팀 · 백엔드 일부</div>
-      <h3>병원 예약 시스템</h3>
-      <p class="sub">제로톤 해커톤. 웹과 전화(ARS)로 병원 진료를 예약하는 서비스 (Flask)</p>
-      <ul>
-        <li><b>회원가입·로그인 API</b>: 필수 항목 검사, 이메일 중복 확인, 비밀번호 해시 저장</li>
-        <li><b>예약 API</b>: 예약 신청 테이블과 확정 테이블을 나누고, 신청·확정 API와 사용자 정보 연동</li>
-        <li>팀 커밋 27개 중 7개. ARS·관리자 화면·리뷰는 팀원 작업</li>
-      </ul>
-      <div class="foot"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span></div>
-    </article>
-
     <article class="card wip" data-c="backend">
       <div class="when">2026.12 ~ <span class="badge">진행 중</span></div>
       <h3>TradingView Lite</h3>
@@ -209,15 +203,6 @@
       <ul><li>단계별로 처음부터 다시 만드는 중. 끝나면 동시 주문·체결 시험 결과를 여기에 적습니다</li></ul>
       <div class="foot"><span class="tag">Java</span><span class="tag">Spring Boot</span><a class="go" href="https://github.com/egoist-dev03/TradingView_lite">GitHub ↗</a></div>
     </article>
-
-    <article class="card wip" data-c="backend infra">
-      <div class="when">2027.01 ~ <span class="badge">예정</span></div>
-      <h3>CFS · 개인 클라우드 드라이브</h3>
-      <p class="sub">Spring Boot + S3 호환 저장소. 내 서버에서 운영·백업까지</p>
-      <ul><li>로컬·Oracle Cloud·Cloudflare R2 어디서나 같은 코드로 돌게 만들고, Docker → K3s 순서로 올릴 계획</li></ul>
-      <div class="foot"><span class="tag">Spring Boot</span><span class="tag">S3</span><span class="tag">Docker</span><span class="tag">K3s</span></div>
-    </article>
-
   </div>
 </section>
 <section id="writing">
@@ -225,6 +210,7 @@
   <ul class="posts">
     <li><a class="t" href="posts/serverless-sse.html">서버리스에서 공지 알림(SSE)이 일부 사람에게만 간 이유</a><span class="m">2026.11 · 공연 날 안내서 AI · 인스턴스끼리 메모리를 나눠 쓰지 않는 문제와 20초 확인 + CDN으로 바꾼 과정</span></li>
     <li><a class="t" href="posts/concurrency-likes.html">좋아요 600번이 동시에 와도 정확히 +40이 되게 한 방법</a><span class="m">2026.11 · MOVIA · ON CONFLICT, SKIP LOCKED, Idempotency-Key, version과 동시 요청 시험</span></li>
+    <li><a class="t" href="posts/lab-image-processing.html">연구실에서 영상처리 알고리즘을 하나씩 짜서 발표한 기록</a><span class="m">2023.11 ~ 2024.04 · 학부연구생 · 샘플링부터 FFT까지 10번 발표, C++ (MFC)</span></li>
   </ul>
 </section>
 </main>

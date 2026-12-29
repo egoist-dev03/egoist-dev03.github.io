@@ -29,7 +29,7 @@
 <h2>EXPERIENCE</h2>
 <div class="row"><div class="d">2025.09 ~ 2027.05</div><div><b>대한민국 공군</b> · 병역 (전역예정)</div></div>
 <div class="row"><div class="d">2025 여름 (2개월)</div><div><b>단국대학교 DKU SWExpert</b> · 사설 클라우드 구축<br><span class="s">서버 8대에 Apache CloudStack 설치(Management Server, NFS 저장소, 네트워크 브리지 2개). VM 생성과 대시보드까지 동작</span></div></div>
-<div class="row"><div class="d">2023.09 ~ 2024.12</div><div><b>단국대학교 컴퓨터 비전 연구실 (김대원 교수)</b> · 학부연구생<br><span class="s">영상처리 공부와 발표 10회 (샘플링·양자화, 에지 검출, 기하학적 변환, 형태학 처리, 필터링 등). C 언어</span></div></div>
+<div class="row"><div class="d">2023.09 ~ 2024.12</div><div><b>단국대학교 컴퓨터 비전 연구실 (김대원 교수)</b> · 학부연구생<br><span class="s">영상처리 공부와 발표 10회 (샘플링·양자화, 에지 검출, 기하학적 변환, 형태학 처리, 필터링, FFT 등). C++ (MFC)</span></div></div>
 
 <h2>PROJECTS</h2>
 <div class="proj">
@@ -45,6 +45,17 @@
   </ul>
 </div>
 <div class="proj">
+  <div class="h"><b>CFS · 개인 클라우드 드라이브</b><span>2026.09</span></div>
+  <p class="sub">회원별 파일 드라이브 (1인 · 백엔드·배포. 화면(React)과 문서 정리는 AI와 함께 함)</p>
+  <p class="stack">Java · Spring Boot · Spring Security(JWT) · PostgreSQL · S3 · Docker Compose · kind · Terraform(ECS Fargate·RDS) · GitHub Actions</p>
+  <ul>
+    <li><b>저장 구조</b>: 파일 내용은 S3, 이름·폴더·소유자·휴지통 상태는 PostgreSQL에 나눠 저장</li>
+    <li><b>권한</b>: 모든 API를 JWT로 인증하고 남의 리소스는 404. 폴더 이동 순환 방지, 사용자별 용량 1GB, 파일당 50MB</li>
+    <li><b>배포 단계</b>: Docker Compose → kind 쿠버네티스(Pod 2개) → Terraform으로 ECS Fargate·RDS·S3, Actions로 테스트·ECR 이미지 빌드</li>
+    <li>커밋 22개 · <a href="https://github.com/hitori839/Cloud-File-Service">github.com/hitori839/Cloud-File-Service</a></li>
+  </ul>
+</div>
+<div class="proj">
   <div class="h"><b>MOVIA</b><span>2026.11 ~ 2026.12</span></div>
   <p class="sub">크리에이터의 춤 영상을 팬의 방에 합성해 주는 앱 (Hack the Audience 2026 · 2인 팀 · 백엔드·영상 워커·기획)</p>
   <p class="stack">NestJS · Prisma · PostgreSQL · Python · OpenCV · Render</p>
@@ -55,6 +66,10 @@
     <li><b>운영</b>: 운영 서버 15분 자동 점검(GitHub Actions), Dependabot, 편집 렌더를 Render Workflows 작업으로 분리</li>
     <li><a href="https://github.com/OutSpire-DEV/movia-server">github.com/OutSpire-DEV/movia-server</a> · <a href="https://egoist-dev03.github.io/projects/movia.html">상세</a></li>
   </ul>
+</div>
+<div class="proj">
+  <div class="h"><b>내 동네 눈 품질 카르테 · NASA Space Apps 2026 삿포로 특별상</b><span>2026.11</span></div>
+  <p class="sub">홋카이도 눈이 무거워지는지 35년치 NASA·JAXA·기상청 데이터로 판정하는 웹앱 (1인 팀: 주제·기능·데이터 선정, 결과 검토, 일본어 발표. 코드 대부분은 AI 작성) · <a href="https://egoist-dev03.github.io/projects/snow-quality.html">상세</a></p>
 </div>
 <div class="proj">
   <div class="h"><b>리허설</b><span>2026.10</span></div>
@@ -68,20 +83,12 @@
   </ul>
 </div>
 <div class="proj">
-  <div class="h"><b>내 동네 눈 품질 카르테 · NASA Space Apps 2026 삿포로 특별상</b><span>2026.11</span></div>
-  <p class="sub">홋카이도 눈이 무거워지는지 35년치 NASA·JAXA·기상청 데이터로 판정하는 웹앱 (1인 팀: 주제·기능·데이터 선정, 결과 검토, 일본어 발표. 코드 대부분은 AI 작성) · <a href="https://egoist-dev03.github.io/projects/snow-quality.html">상세</a></p>
-</div>
-<div class="proj">
   <div class="h"><b>TradingView Lite (진행 중)</b><span>2026.12 ~</span></div>
   <p class="sub">Java·Spring으로 만드는 주문·체결 백엔드 · <a href="https://github.com/egoist-dev03/TradingView_lite">github.com/egoist-dev03/TradingView_lite</a></p>
 </div>
 <div class="proj">
   <div class="h"><b>DelRev</b><span>2025.04 ~ 2025.07</span></div>
   <p class="sub">Unity 3D 잠입 게임 (단국대 캡스톤디자인 · 4인 팀 · Client Dev: 저장소 운영, 가정주택 방해자 AI 5종, 세이브 10칸) · <a href="https://egoist-dev03.github.io/projects/delrev.html">상세</a></p>
-</div>
-<div class="proj">
-  <div class="h"><b>병원 예약 시스템</b><span>2025.03</span></div>
-  <p class="sub">제로톤 해커톤 · 4인 팀 · Flask 백엔드 일부: 회원가입·로그인 API, 예약 신청·확정 API와 테이블</p>
 </div>
 
 <h2>AWARDS</h2>
