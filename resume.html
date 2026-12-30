@@ -52,7 +52,7 @@
     <li><b>저장 구조</b>: 파일 내용은 S3, 이름·폴더·소유자·휴지통 상태는 PostgreSQL에 나눠 저장</li>
     <li><b>권한</b>: 모든 API를 JWT로 인증하고 남의 리소스는 404. 폴더 이동 순환 방지, 사용자별 용량 1GB, 파일당 50MB</li>
     <li><b>배포 단계</b>: Docker Compose → kind 쿠버네티스(Pod 2개) → Terraform으로 ECS Fargate·RDS·S3, Actions로 테스트·ECR 이미지 빌드</li>
-    <li>커밋 22개 · <a href="https://github.com/hitori839/Cloud-File-Service">github.com/hitori839/Cloud-File-Service</a></li>
+    <li>커밋 22개 · <a href="https://github.com/egoist-dev03/Cloud-File-Service">github.com/egoist-dev03/Cloud-File-Service</a></li>
   </ul>
 </div>
 <div class="proj">
